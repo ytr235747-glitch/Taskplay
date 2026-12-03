@@ -16,9 +16,10 @@
       --muted: #64748b;
       --success: #16a34a;
       --danger: #dc2626;
+      --warning: #d97706;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Poppins', sans-serif; }
-    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 80px; box-shadow: 0 0 20px rgba(0,0,0,0.08); }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 84px; box-shadow: 0 0 20px rgba(0,0,0,0.08); }
 
     /* Full Screen Overlay Popup */
     #fullScreenPopup {
@@ -35,16 +36,16 @@
       text-align: center;
     }
     .popup-big-text {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.5;
       color: #fde047;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .popup-sub-text {
-      font-size: 16px;
+      font-size: 15px;
       color: #e2e8f0;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       line-height: 1.5;
     }
 
@@ -84,13 +85,14 @@
     .card-header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 10px; }
     .card h3 { font-size: 16px; color: var(--primary); }
     label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px; color: #334155; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; }
-    input:focus, select:focus { border-color: var(--primary-light); }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary-light); }
 
     .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 600; margin-top: 12px; cursor: pointer; }
     .btn-accent { background: var(--accent); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
+    .btn-warning { background: var(--warning); }
     .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; margin-top: 4px; }
 
     .copy-strip { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px dashed var(--primary-light); padding: 9px 12px; border-radius: 10px; margin-top: 6px; }
@@ -104,12 +106,12 @@
     .adm-section.active { display: block; }
 
     /* AI Chat */
-    .chat-box { height: 240px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-box { height: 230px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .msg { padding: 8px 12px; border-radius: 12px; font-size: 13px; max-width: 85%; line-height: 1.4; }
     .msg.bot { background: #e0e7ff; color: #1e1b4b; align-self: flex-start; }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
     .quick-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 15px; font-size: 11px; cursor: pointer; }
+    .chip { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 15px; font-size: 11px; cursor: pointer; text-align: left; }
 
     .hist-item { border-bottom: 1px solid #f1f5f9; padding: 10px 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
     .hist-item:hover { background: #f8fafc; }
@@ -117,6 +119,11 @@
     .badge-pending { background: #fef3c7; color: #b45309; }
     .badge-paid { background: #dcfce7; color: #15803d; }
     .badge-cancel { background: #fee2e2; color: #b91c1c; }
+
+    .terms-box { display: flex; align-items: flex-start; gap: 8px; background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 10px; margin-top: 10px; font-size: 12px; color: #7f1d1d; }
+    .terms-box input[type="checkbox"] { width: auto; margin-top: 2px; flex-shrink: 0; }
+
+    .sub-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12px; }
 
     .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 9px 0; border-top: 1px solid #e2e8f0; z-index: 100; }
     .nav-item { text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; font-weight: 600; }
@@ -192,7 +199,7 @@
     <!-- HOME PAGE -->
     <div id="page-home" class="page active">
       <div class="card">
-        <div style="font-size:13px; font-weight:700; color:var(--primary);">🎁 আপনার রেফার কোড (প্রতি রেফারে ৳<span id="refBonusText">50</span> বোনাস)</div>
+        <div style="font-size:13px; font-weight:700; color:var(--primary);">🎁 আপনার রেফার কোড (প্রতি রেফারে ৳<span id="refBonusText">50.00</span> বোনাস)</div>
         <div class="copy-strip">
           <span class="code-text" id="myRefCodeDisplay">REF-0000</span>
           <button class="btn btn-sm btn-accent" onclick="copyMyRefCode()">কপি</button>
@@ -203,12 +210,12 @@
         <div class="menu-card" onclick="openPage('page-gmail')">
           <div class="menu-icon">📧</div>
           <div class="menu-title">Gmail Sell</div>
-          <div class="menu-sub">রেট: ৳<span class="gmailRateSpan">15</span> / জিমেইল</div>
+          <div class="menu-sub">রেট: ৳<span class="gmailRateSpan">15.00</span> / জিমেইল</div>
         </div>
         <div class="menu-card" onclick="openPage('page-promote')">
           <div class="menu-icon">📣</div>
           <div class="menu-title">Promote Task</div>
-          <div class="menu-sub">সর্বোচ্চ ১০০ জন | ৳৩/জন</div>
+          <div class="menu-sub">৳৩/জন (ইউজার ৳২ | অ্যাপ ৳১)</div>
         </div>
         <div class="menu-card" onclick="openPage('page-whatsapp')">
           <div class="menu-icon">💬</div>
@@ -218,7 +225,7 @@
         <div class="menu-card" onclick="openPage('page-deposit')">
           <div class="menu-icon">💳</div>
           <div class="menu-title">Deposit</div>
-          <div class="menu-sub">ট্রানজেকশন দিয়ে জমা</div>
+          <div class="menu-sub">পরিমাণ সিলেক্ট ও শর্ত টিক</div>
         </div>
         <div class="menu-card" onclick="openPage('page-topup')">
           <div class="menu-icon">🎮</div>
@@ -247,7 +254,7 @@
     <div id="page-gmail" class="page">
       <div class="card">
         <div class="card-header-flex">
-          <h3>📧 Gmail Sell (রেট: ৳<span class="gmailRateSpan">15</span>)</h3>
+          <h3>📧 Gmail Sell (রেট: ৳<span class="gmailRateSpan">15.00</span>)</h3>
           <button class="btn btn-sm" onclick="openPage('page-gmail-history')">📜 History</button>
         </div>
         <p style="font-size:12px; color:var(--muted);">নিচের পাসওয়ার্ডটি কপি করে জিমেইল খুলুন। ৩ জন ব্যবহার করলে সিস্টেম নিজেই নতুন পাসওয়ার্ড দেবে।</p>
@@ -281,7 +288,7 @@
     <div id="page-promote" class="page">
       <div class="card">
         <h3>📣 Promote Task</h3>
-        <p style="font-size:12px; color:var(--danger);">* ডিপোজিট ওয়ালেট ব্যালেন্স থেকে পেমেন্ট হবে। সর্বোচ্চ ১০০ জন (প্রতিজনে ৩ টাকা)।</p>
+        <p style="font-size:12px; color:var(--danger);">* প্রতি প্রমোট টাস্কে ৩.০০ টাকা কাটবে—কাজ করা ইউজার পাবেন ২.০০ টাকা আর অ্যাপের লাভ থাকবে ১.০০ টাকা।</p>
 
         <label>টাস্কের ধরন নির্ধারণ করুন</label>
         <select id="promoTaskType">
@@ -295,13 +302,18 @@
           <option value="Other Task">Other Task</option>
         </select>
 
-        <label>কতজন কাজ করবে? (সর্বোচ্চ ১০০ জন, প্রতিজনে ৩ টাকা)</label>
-        <input type="number" id="promoWorkerCount" min="1" max="100" placeholder="১ থেকে ১০০ এর মধ্যে সংখ্যা লিখুন" oninput="calcPromoTotal()">
+        <label>কতজন কাজ করবে? (প্রতিজনে ৩.০০ টাকা: ইউজার ২.০০ টাকা + অ্যাপ ১.০০ টাকা)</label>
+        <input type="number" id="promoWorkerCount" min="1" placeholder="কতজন কাজ করবে লিখুন" oninput="calcPromoTotal()">
 
         <label>টাস্ক লিংক দিন</label>
         <input type="url" id="promoTaskLink" placeholder="https://...">
 
-        <p style="font-size:13px; font-weight:700; color:var(--primary); margin-top:8px;">মোট খরচ: ৳ <span id="promoTotalCost">0</span></p>
+        <div class="sub-panel">
+          <div>মোট খরচ: <strong style="color:var(--primary);">৳ <span id="promoTotalCost">0.00</span></strong></div>
+          <div>ইউজারদের মোট পাবে: <strong>৳ <span id="promoUserShare">0.00</span></strong> (প্রতিজন ৳2.00)</div>
+          <div>অ্যাপের মোট লাভ: <strong>৳ <span id="promoAppProfit">0.00</span></strong> (প্রতিজন ৳1.00)</div>
+        </div>
+
         <button class="btn btn-accent" onclick="submitPromoteRequest()">অর্ডার সাবমিট করুন</button>
       </div>
       <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ হোমে ফিরে যান</button>
@@ -312,11 +324,11 @@
       <div class="card">
         <h3>💬 WhatsApp Sell</h3>
         <p style="font-size:12px; background:#fef3c7; color:#92400e; padding:8px; border-radius:8px;">
-          আপনার UID: <strong id="waUidShow">TP-0000</strong> — WhatsApp দেওয়ার পর অ্যাডমিনকে আপনার এই UID দিলে ব্যালেন্স যোগ করে দেওয়া হবে।
+          আপনার UID: <strong id="waUidShow">TP-0000</strong> — নম্বর ও কয়টা (পরিমাণ) সাবমিট করলে অ্যাডমিন প্যানেলে দেখা যাবে এবং UID দিলে ব্যালেন্স যোগ হবে।
         </p>
-        <label>কয়টি WhatsApp অ্যাকাউন্ট সেল করবেন?</label>
-        <input type="number" id="waCountInput" placeholder="অ্যাকাউন্ট সংখ্যা লিখুন">
-        <label>যোগাযোগের নম্বর (শুধুমাত্র Imo নম্বর)</label>
+        <label>কয়টি WhatsApp অ্যাকাউন্ট সেল করবেন? (পরিমাণ)</label>
+        <input type="number" id="waCountInput" min="1" placeholder="কয়টা অ্যাকাউন্ট লিখুন">
+        <label>WhatsApp / যোগাযোগের নম্বর (Imo নম্বর)</label>
         <input type="tel" id="waImoInput" placeholder="01XXXXXXXXX (Imo)">
         <button class="btn btn-success" onclick="submitWhatsappSell()">সাবমিট করুন</button>
       </div>
@@ -326,10 +338,44 @@
     <!-- DEPOSIT PAGE -->
     <div id="page-deposit" class="page">
       <div class="card">
-        <h3>💳 ডিপোজিট (Transaction ID দিয়ে জমা)</h3>
-        <div id="depositNumbersBox" style="background:#f8fafc; padding:10px; border-radius:10px; font-size:13px; margin-bottom:8px;"></div>
-        <label>Transaction ID দিন</label>
+        <h3>💳 ডিপোজিট</h3>
+
+        <label>১. প্রথমে ডিপোজিটের পরিমাণ সিলেক্ট করুন (৳)</label>
+        <select id="depAmountSelect" onchange="updateDepositStepInfo()">
+          <option value="50">৳ 50.00</option>
+          <option value="100">৳ 100.00</option>
+          <option value="200">৳ 200.00</option>
+          <option value="500">৳ 500.00</option>
+          <option value="custom">অন্য পরিমাণ (পয়সাসহ যেমন 0.50 লিখুন)</option>
+        </select>
+
+        <div id="depCustomAmountBox" style="display:none;">
+          <label>পরিমাণ লিখুন (যেমন: 0.50, 25.50)</label>
+          <input type="number" step="0.01" min="0.50" id="depCustomAmountInput" placeholder="0.50" oninput="updateDepositStepInfo()">
+        </div>
+
+        <label>২. পেমেন্ট নম্বর ও কপি করুন</label>
+        <div id="depositNumbersBox" style="background:#f8fafc; padding:10px; border-radius:10px; font-size:13px; margin-bottom:6px;"></div>
+        <div class="copy-strip">
+          <div>
+            <small style="color:var(--muted); display:block;">নির্বাচিত পরিমাণ: ৳<span id="depSelectedAmtView">50.00</span></small>
+            <span class="code-text" id="depActiveNumberView">017XXXXXXXX</span>
+          </div>
+          <button class="btn btn-sm" onclick="copyDepositNumber()">নম্বর কপি</button>
+        </div>
+
+        <label>৩. Transaction ID দিন</label>
         <input type="text" id="depTrxInput" placeholder="আপনার ট্রানজেকশন আইডি লিখুন">
+
+        <div class="terms-box">
+          <input type="checkbox" id="depTermsCheck">
+          <label for="depTermsCheck" style="margin:0; font-size:12px; color:#7f1d1d; font-weight:600; cursor:pointer;">
+            কম টাকা পেমেন্ট করলে অর্ধেক ব্যালেন্স কিংবা তার চেয়েও কম ব্যালেন্স আসতে পারে—তাই কম টাকা পেমেন্ট করবেন না।
+          </label>
+        </div>
+
+        <div id="depositSupportBox" class="sub-panel"></div>
+
         <button class="btn btn-accent" onclick="submitDepositTrx()">ট্রানজেকশন সাবমিট করুন</button>
       </div>
       <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ হোমে ফিরে যান</button>
@@ -377,13 +423,13 @@
     <div id="page-withdraw" class="page">
       <div class="card">
         <h3>💸 Withdraw</h3>
-        <p style="font-size:12px; color:var(--muted);">সর্বনিম্ন ৳<span id="wdMinDisplay">100</span> থেকে সর্বোচ্চ ৳<span id="wdMaxDisplay">1000</span> পর্যন্ত উইথড্র করা যাবে।</p>
+        <p style="font-size:12px; color:var(--muted);">সর্বনিম্ন ৳<span id="wdMinDisplay">100.00</span> থেকে সর্বোচ্চ ৳<span id="wdMaxDisplay">1000.00</span> পর্যন্ত উইথড্র করা যাবে।</p>
         <label>উইথড্র মেথড</label>
         <select id="wdMethodSelect"></select>
         <label>আপনার নম্বর</label>
         <input type="tel" id="wdPhoneInput" placeholder="01XXXXXXXXX">
-        <label>টাকার পরিমাণ</label>
-        <input type="number" id="wdAmountInput" placeholder="টাকার পরিমাণ লিখুন">
+        <label>টাকার পরিমাণ (পয়সাসহ যেমন 100.50)</label>
+        <input type="number" step="0.01" id="wdAmountInput" placeholder="টাকার পরিমাণ লিখুন">
         <button class="btn btn-success" onclick="submitWithdrawRequest()">উইথড্র করুন</button>
       </div>
       <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ হোমে ফিরে যান</button>
@@ -394,13 +440,13 @@
       <div class="card">
         <h3>🤖 AI Support</h3>
         <div class="chat-box" id="aiChatBox">
-          <div class="msg bot">আসসালামু আলাইকুম! আমি Taskplay BD AI সাপোর্ট। আপনার প্রশ্ন লিখুন বা নিচের অপশনে চাপ দিন।</div>
+          <div class="msg bot">আসসালামু আলাইকুম! আমি Taskplay BD AI সাপোর্ট। আপনার প্রশ্ন সিলেক্ট করুন বা লিখুন।</div>
         </div>
         <div class="quick-q">
-          <button class="chip" onclick="askAi('আমি এখনো আমার ট্রানজেকশন দিচ্ছি হচ্ছে না কেন?')">ট্রানজেকশন দিচ্ছি হচ্ছে না কেন?</button>
-          <button class="chip" onclick="askAi('উইথড্র পেলাম না কেন?')">উইথড্র পেলাম না কেন?</button>
-          <button class="chip" onclick="askAi('এই অ্যাপটি কে বানিয়েছে?')">এই অ্যাপটি কে বানিয়েছে?</button>
-          <button class="chip" onclick="askAi('WhatsApp সেল করেছি ব্যালেন্স পেলাম না কেন?')">WhatsApp ব্যালেন্স পাইনি</button>
+          <button class="chip" onclick="askAi('WhatsApp সেল করছি কতক্ষণ পরে ব্যালেন্স পাব?')">WhatsApp সেল করছি কতক্ষণ পরে ব্যালেন্স পাব?</button>
+          <button class="chip" onclick="askAi('৫টা বেজে গেছে তাও পেলাম না কেন?')">৫টা বেজে গেছে তাও পেলাম না কেন?</button>
+          <button class="chip" onclick="askAi('দেরি হচ্ছে কেন বা সার্ভার সমস্যা?')">দেরি হচ্ছে কেন বা সার্ভার সমস্যা?</button>
+          <button class="chip" onclick="askAi('ডিপোজিট করলাম কিন্তু ব্যালেন্স আসেনি')">ডিপোজিট করলাম কিন্তু ব্যালেন্স আসেনি</button>
         </div>
         <div style="display:flex; gap:6px; margin-top:10px;">
           <input type="text" id="aiInputText" placeholder="প্রশ্ন লিখুন..." style="margin:0;">
@@ -418,27 +464,42 @@
         <!-- Top Category Tabs -->
         <div class="admin-tabs">
           <div class="adm-tab-btn active" onclick="switchAdminTab('adm-trx', this)">💳 ট্রানজেকশন</div>
-          <div class="adm-tab-btn" onclick="switchAdminTab('adm-gmail', this)">📧 জিমেইল</div>
+          <div class="adm-tab-btn" onclick="switchAdminTab('adm-gmail', this)">📧 জিমেইল ও প্রমোট</div>
           <div class="adm-tab-btn" onclick="switchAdminTab('adm-rates', this)">⚙️ রেট ও পেমেন্ট</div>
-          <div class="adm-tab-btn" onclick="switchAdminTab('adm-uid', this)">👤 UID ব্যালেন্স</div>
-          <div class="adm-tab-btn" onclick="switchAdminTab('adm-ai', this)">🤖 AI ও নোটিশ</div>
+          <div class="adm-tab-btn" onclick="switchAdminTab('adm-uid', this)">👤 ব্যালেন্স (৫মি ডিলে)</div>
+          <div class="adm-tab-btn" onclick="switchAdminTab('adm-ai', this)">🤖 ২টি AI প্যানেল</div>
         </div>
 
-        <!-- TAB 1: TRANSACTION BANK (ONLY TRX ID & AMOUNT + DELETE) -->
+        <!-- TAB 1: TRANSACTION BANK + WHATSAPP SALES -->
         <div id="adm-trx" class="adm-section active">
           <label>ট্রানজেকশন আইডি (Transaction ID) দিন</label>
           <input type="text" id="admNewTrxId" placeholder="যেমন: 9H7G6F5D4S">
-          <label>কত ব্যালেন্স (টাকার পরিমাণ) দিন</label>
-          <input type="number" id="admNewTrxAmount" placeholder="যেমন: 10 বা 160">
+          <label>কত ব্যালেন্স (পয়সাসহ যেমন 0.50 বা 10) দিন</label>
+          <input type="number" step="0.01" id="admNewTrxAmount" placeholder="যেমন: 0.50 বা 10">
           <button class="btn btn-success" onclick="adminAddTrxRecord()">ট্রানজেকশন অ্যাড করুন</button>
 
           <label style="margin-top:14px;">অ্যাড করা ট্রানজেকশন তালিকা (ভুল হলে Delete করুন)</label>
-          <div id="admSavedTrxList" style="background:#f8fafc; padding:8px; border-radius:8px; font-size:12px;"></div>
+          <div id="admSavedTrxList" class="sub-panel"></div>
+
+          <label style="margin-top:14px;">💬 WhatsApp সেল রিকোয়েস্ট (নম্বর ও কয়টা)</label>
+          <div id="admWaSalesList" class="sub-panel"></div>
         </div>
 
-        <!-- TAB 2: GMAIL QUEUE & PASSWORD -->
+        <!-- TAB 2: FREE PROMOTE (1-500+) & GMAIL -->
         <div id="adm-gmail" class="adm-section">
-          <label>জিমেইল পাসওয়ার্ড কন্ট্রোল</label>
+          <label>📣 ফ্রি প্রমোট (১ থেকে ৫০০ জন বা তার বেশি সিলেক্ট করুন)</label>
+          <select id="admFreePromoType">
+            <option value="YouTube Subscribe">YouTube Subscribe</option>
+            <option value="YouTube View">YouTube View</option>
+            <option value="TikTok Follow">TikTok Follow</option>
+            <option value="App Promote">App Promote</option>
+          </select>
+          <input type="number" id="admFreePromoCount" min="1" placeholder="কতজনকে ফ্রি প্রমোট দেবেন (যেমন: 100 বা 500)" style="margin-top:6px;">
+          <input type="url" id="admFreePromoLink" placeholder="টাস্ক লিংক দিন (https://...)" style="margin-top:6px;">
+          <button class="btn btn-success" onclick="admGrantFreePromote()">ফ্রি প্রমোট চালু করুন</button>
+          <div id="admFreePromoHistory" class="sub-panel"></div>
+
+          <label style="margin-top:12px;">জিমেইল পাসওয়ার্ড কন্ট্রোল</label>
           <input type="text" id="admGmailPass" placeholder="কাস্টম জিমেইল পাসওয়ার্ড">
           <select id="admFixedPassMode" style="margin-top:6px;">
             <option value="true">অ্যাডমিন পাসওয়ার্ড সারাদিন ফিক্সড থাকবে</option>
@@ -447,15 +508,15 @@
           <button class="btn btn-sm" onclick="saveAdminGmailPass()">পাসওয়ার্ড সেভ করুন</button>
 
           <label style="margin-top:12px;">জিমেইল সেল অনুমোদন (Complete / Cancel)</label>
-          <div id="admGmailQueue" style="background:#f8fafc; padding:8px; border-radius:8px; font-size:12px;"></div>
+          <div id="admGmailQueue" class="sub-panel"></div>
         </div>
 
-        <!-- TAB 3: RATES & PAYMENT METHODS -->
+        <!-- TAB 3: RATES, PAYMENT, AUTO-CLEAR TELEGRAM & IMO -->
         <div id="adm-rates" class="adm-section">
           <label>উইথড্র সীমা ও জিমেইল রেট</label>
-          <input type="number" id="admWdMin" placeholder="সর্বনিম্ন উইথড্র">
-          <input type="number" id="admWdMax" placeholder="সর্বোচ্চ উইথড্র" style="margin-top:6px;">
-          <input type="number" id="admGmailRate" placeholder="প্রতি জিমেইলের রেট" style="margin-top:6px;">
+          <input type="number" step="0.01" id="admWdMin" placeholder="সর্বনিম্ন উইথড্র">
+          <input type="number" step="0.01" id="admWdMax" placeholder="সর্বোচ্চ উইথড্র" style="margin-top:6px;">
+          <input type="number" step="0.01" id="admGmailRate" placeholder="প্রতি জিমেইলের রেট" style="margin-top:6px;">
           <button class="btn btn-sm" onclick="saveAdminRates()">রেট সেভ করুন</button>
 
           <label style="margin-top:12px;">পেমেন্ট মেথড (bKash চালু | Nagad বন্ধ)</label>
@@ -470,33 +531,67 @@
             <option value="true">Nagad চালু (ON)</option>
           </select>
           <button class="btn btn-sm" onclick="saveAdminPaymentConfig()">পেমেন্ট সেটিংস সেভ করুন</button>
+
+          <label style="margin-top:12px;">অফিশিয়াল টেলিগ্রাম লিংক (সেভ করলে অ্যাডমিন বক্স থেকে অটো মুছে যাবে)</label>
+          <input type="text" id="admTelegramInput" placeholder="https://t.me/your_channel">
+          <button class="btn btn-sm btn-accent" onclick="saveAndAutoClearTelegram()">টেলিগ্রাম লিংক সেভ ও অটো-মুছুন</button>
+
+          <label style="margin-top:12px;">ইমো (IMO) নম্বরসমূহ (বন্ধ রাখলে বন্ধই থাকবে)</label>
+          <input type="text" id="admImo1Num" placeholder="Imo নম্বর ১">
+          <select id="admImo1On" style="margin-top:4px;">
+            <option value="true">Imo 1 চালু (ON)</option>
+            <option value="false">Imo 1 বন্ধ (OFF)</option>
+          </select>
+          <input type="text" id="admImo2Num" placeholder="Imo নম্বর ২" style="margin-top:6px;">
+          <select id="admImo2On" style="margin-top:4px;">
+            <option value="false">Imo 2 বন্ধ (OFF)</option>
+            <option value="true">Imo 2 চালু (ON)</option>
+          </select>
+          <input type="text" id="admImo3Num" placeholder="Imo নম্বর ৩" style="margin-top:6px;">
+          <select id="admImo3On" style="margin-top:4px;">
+            <option value="false">Imo 3 বন্ধ (OFF)</option>
+            <option value="true">Imo 3 চালু (ON)</option>
+          </select>
+          <button class="btn btn-sm" onclick="saveAdminImoConfig()">Imo সেটিংস সেভ করুন</button>
         </div>
 
-        <!-- TAB 4: ADD BALANCE BY UID -->
+        <!-- TAB 4: BALANCE PLUS/MINUS WITH 5-MIN DELAY & EDIT/DELETE -->
         <div id="adm-uid" class="adm-section">
-          <label>ইউজার UID দিয়ে ব্যালেন্স যোগ করুন (WhatsApp সেল ইত্যাদি)</label>
+          <label>ইউজার UID ও ব্যালেন্স প্লাস (+) / মাইনাস (-) (৫ মিনিট ডিলে)</label>
           <input type="text" id="admTargetUid" placeholder="UID যেমন: TP-1234">
           <select id="admBalWallet" style="margin-top:6px;">
             <option value="main">মেইন ওয়ালেট</option>
             <option value="deposit">ডিপোজিট ওয়ালেট</option>
           </select>
-          <input type="number" id="admAddAmt" placeholder="টাকার পরিমাণ" style="margin-top:6px;">
-          <button class="btn btn-success" onclick="admAddBalanceToUid()">ব্যালেন্স যোগ করুন</button>
+          <select id="admBalOp" style="margin-top:6px;">
+            <option value="plus">যোগ করুন (+)</option>
+            <option value="minus">কমিয়ে দিন (-)</option>
+          </select>
+          <input type="number" step="0.01" id="admAddAmt" placeholder="টাকার পরিমাণ (পয়সাসহ যেমন: 0.50 বা 90)" style="margin-top:6px;">
+          <button class="btn btn-success" onclick="admQueueBalanceChange()">৫ মিনিট ডিলেতে ব্যালেন্স আপডেট দিন</button>
+
+          <label style="margin-top:12px;">ব্যালেন্স এন্ট্রি তালিকা (৫ মিনিট পর ফাইনাল; কমালে বা ডিলিট করলে ব্যালেন্স কমে যাবে)</label>
+          <div id="admBalanceQueueList" class="sub-panel"></div>
         </div>
 
-        <!-- TAB 5: AI & NOTICE -->
+        <!-- TAB 5: TWO AI PANELS (AI UPDATE & AI NOTIFICATION) + NOTICE -->
         <div id="adm-ai" class="adm-section">
           <label>হোম স্ক্রিন নোটিশ</label>
           <textarea id="admNoticeText" rows="2"></textarea>
-          <label>AI সাপোর্ট আপডেট মেসেজ</label>
+
+          <label style="margin-top:10px;">🤖 প্যানেল ১: AI আপডেট</label>
           <textarea id="admAiUpdateText" rows="3"></textarea>
-          <button class="btn btn-accent" onclick="saveAdminAiNotice()">AI ও নোটিশ আপডেট করুন</button>
+          <button class="btn btn-sm btn-accent" onclick="saveAdminAiNotice()">AI আপডেট ও নোটিশ সেভ করুন</button>
+
+          <label style="margin-top:14px;">🔔 প্যানেল ২: AI নোটিফিকেশন (নিয়মিত কাজের যাচাই ও ইউজার অ্যাক্টিভিটি)</label>
+          <div id="admAiNotificationFeed" class="sub-panel"></div>
+          <button class="btn btn-sm btn-danger" onclick="clearAiNotifications()">AI নোটিফিকেশন ক্লিয়ার করুন</button>
         </div>
       </div>
       <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ অ্যাডমিন প্যানেল বন্ধ করুন</button>
     </div>
 
-    <!-- Bottom Nav: Home, Deposit, Promote, Pending -->
+    <!-- Bottom Nav -->
     <div class="bottom-nav">
       <div class="nav-item active" onclick="openPage('page-home')"><span>🏠</span>হোম</div>
       <div class="nav-item" onclick="openPage('page-deposit')"><span>💳</span>ডিপোজিট</div>
@@ -506,38 +601,81 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'taskplay_bd_v6';
+    const STORAGE_KEY = 'taskplay_bd_v7';
     const AUTO_PASS_POOL = ['BDTask@901', 'PlayEarn@772', 'Taskbd@554', 'TopupBD@319', 'EarnFast@846'];
     const SECRET_ADMIN_KEY = 'TpBD#98xQ!2026mZ';
+    const FIVE_MIN_MS = 5 * 60 * 1000;
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
       registeredUser: null,
       loggedIn: false,
       uid: 'TP-' + Math.floor(1000 + Math.random() * 9000),
       refCode: 'REF' + Math.floor(10000 + Math.random() * 90000),
-      refBonus: 50,
+      refBonus: 50.00,
       mainBalance: 0.00,
       depositBalance: 0.00,
-      wdMin: 100,
-      wdMax: 1000,
-      gmailRate: 15,
+      wdMin: 100.00,
+      wdMax: 1000.00,
+      gmailRate: 15.00,
       bkashNum: '017XXXXXXXX',
       bkashOn: true,
       nagadNum: '018XXXXXXXX',
       nagadOn: false,
+      telegramSupportLink: '',
+      imoList: [
+        { num: '', enabled: false },
+        { num: '', enabled: false },
+        { num: '', enabled: false }
+      ],
       gmailPass: 'TaskBD@2026',
       passUsageCount: 0,
       fixedPassMode: false,
       notice: '📢 Taskplay BD-তে স্বাগতম! প্রতি রেফারে পাচ্ছেন ৫০ টাকা বোনাস।',
-      aiUpdate: 'আমাদের সার্ভার অত উন্নত না, আমাদের সার্ভারে সর্বোচ্চ পাঁচটার মধ্যেও আপনার ট্রানজেকশনটি নিয়ে নেওয়া হবে। যদি আপনি সঠিক ট্রানজেকশন দেন ইনশাআল্লাহ আপনার ট্রানজেকশন এখন না হলেও আগামী ২৪ ঘণ্টার মধ্যে ট্রানজেকশন হয়ে যাবে।',
+      aiUpdate: 'WhatsApp সেল করলে সাধারণত ১০ মিনিটের মতো সময় লাগতে পারে। আর সার্ভার বা দেরির সমস্যার কারণে পেমেন্ট বা ট্রানজেকশন আসতে একটু সময় লাগলে অনুগ্রহ করে অপেক্ষা করুন।',
       adminTrxBank: [],
+      whatsappSales: [],
+      freePromotions: [],
+      balanceEntries: [],
+      aiNotifications: [],
       gmailSubmissions: [],
-      pendingItems: []
+      pendingItems: [],
+      completedTasksCount: 3
     };
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       refreshView();
+    }
+
+    function pushAiNotification(text, uid = state.uid) {
+      const regularWorker = state.completedTasksCount >= 2 ? 'নিয়মিত কাজ করে (Regular)' : 'নতুন/অনিয়মিত';
+      state.aiNotifications.unshift({
+        id: Date.now() + Math.random(),
+        uid,
+        regularStatus: regularWorker,
+        text,
+        time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+      });
+      if (state.aiNotifications.length > 50) state.aiNotifications.pop();
+    }
+
+    function processDelayedBalanceEntries() {
+      const now = Date.now();
+      let changed = false;
+      state.balanceEntries.forEach(entry => {
+        if (!entry.settled && now >= entry.settleAt) {
+          if (entry.wallet === 'main') {
+            state.mainBalance = Number((state.mainBalance + entry.signedAmount).toFixed(2));
+          } else {
+            state.depositBalance = Number((state.depositBalance + entry.signedAmount).toFixed(2));
+          }
+          entry.settled = true;
+          changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
     }
 
     function showFullPopup(bigMsg, subMsg) {
@@ -576,13 +714,14 @@
 
       let startMain = 0.00;
       if (refInput && refInput.length >= 4) {
-        startMain += state.refBonus;
+        startMain += Number(state.refBonus);
       }
 
       state.registeredUser = { name, phone, pass, usedRef: refInput || null };
-      state.mainBalance = startMain;
+      state.mainBalance = Number(startMain.toFixed(2));
       state.depositBalance = 0.00;
       state.loggedIn = true;
+      pushAiNotification(`নতুন ইউজার রেজিস্ট্রেশন করেছেন: ${name} (${phone})`);
       persist();
       showMainApp();
     }
@@ -598,6 +737,7 @@
       }
       if (state.registeredUser.phone === phone && state.registeredUser.pass === pass) {
         state.loggedIn = true;
+        pushAiNotification(`ইউজার লগইন করেছেন (${phone})`);
         persist();
         showMainApp();
       } else {
@@ -612,24 +752,27 @@
     }
 
     function refreshView() {
+      processDelayedBalanceEntries();
+
       document.getElementById('userUidDisplay').innerText = 'UID: ' + state.uid;
       document.getElementById('waUidShow').innerText = state.uid;
       document.getElementById('myRefCodeDisplay').innerText = state.refCode;
-      document.getElementById('refBonusText').innerText = state.refBonus;
-      document.getElementById('mainBalance').innerText = state.mainBalance.toFixed(2);
-      document.getElementById('depositBalance').innerText = state.depositBalance.toFixed(2);
+      document.getElementById('refBonusText').innerText = Number(state.refBonus).toFixed(2);
+      document.getElementById('mainBalance').innerText = Number(state.mainBalance).toFixed(2);
+      document.getElementById('depositBalance').innerText = Number(state.depositBalance).toFixed(2);
       document.getElementById('appNoticeText').innerText = state.notice;
 
-      document.querySelectorAll('.gmailRateSpan').forEach(el => el.innerText = state.gmailRate);
+      document.querySelectorAll('.gmailRateSpan').forEach(el => el.innerText = Number(state.gmailRate).toFixed(2));
       document.getElementById('currentGmailPass').innerText = state.gmailPass;
       document.getElementById('passUsageCount').innerText = state.passUsageCount;
-      document.getElementById('wdMinDisplay').innerText = state.wdMin;
-      document.getElementById('wdMaxDisplay').innerText = state.wdMax;
+      document.getElementById('wdMinDisplay').innerText = Number(state.wdMin).toFixed(2);
+      document.getElementById('wdMaxDisplay').innerText = Number(state.wdMax).toFixed(2);
 
       let numHtml = '';
       if (state.bkashOn) numHtml += `<div>bKash: <strong>${state.bkashNum}</strong></div>`;
       if (state.nagadOn) numHtml += `<div>Nagad: <strong>${state.nagadNum}</strong></div>`;
       document.getElementById('depositNumbersBox').innerHTML = numHtml || 'বর্তমানে ডিপোজিট বন্ধ।';
+      updateDepositStepInfo();
 
       const wdSel = document.getElementById('wdMethodSelect');
       wdSel.innerHTML = '';
@@ -642,7 +785,7 @@
       state.gmailSubmissions.forEach(item => {
         let cls = item.status === 'Completed' ? 'badge-paid' : (item.status === 'Cancelled' ? 'badge-cancel' : 'badge-pending');
         gHist.innerHTML += `<div class="hist-item">
-          <div><strong>${item.email}</strong><br><small>রেট: ৳${item.rate}</small></div>
+          <div><strong>${item.email}</strong><br><small>রেট: ৳${Number(item.rate).toFixed(2)}</small></div>
           <span class="badge ${cls}">${item.status}</span>
         </div>`;
       });
@@ -655,6 +798,45 @@
           <span class="badge badge-pending">Pending</span>
         </div>`;
       });
+    }
+
+    function updateDepositStepInfo() {
+      const sel = document.getElementById('depAmountSelect');
+      const customBox = document.getElementById('depCustomAmountBox');
+      if (!sel || !customBox) return;
+
+      let amt = parseFloat(sel.value) || 0;
+      if (sel.value === 'custom') {
+        customBox.style.display = 'block';
+        amt = parseFloat(document.getElementById('depCustomAmountInput').value) || 0;
+      } else {
+        customBox.style.display = 'none';
+      }
+
+      document.getElementById('depSelectedAmtView').innerText = amt.toFixed(2);
+      const activeNum = state.bkashOn ? state.bkashNum : (state.nagadOn ? state.nagadNum : 'কোনো নম্বর চালু নেই');
+      document.getElementById('depActiveNumberView').innerText = activeNum;
+
+      const activeImos = (state.imoList || []).filter(i => i.enabled && i.num && i.num.trim() !== '');
+      let supHtml = `<strong>ডিপোজিট দেরি হলে সাপোর্ট (UID: ${state.uid}):</strong><br>`;
+      if (state.telegramSupportLink && state.telegramSupportLink.trim() !== '') {
+        supHtml += `<div>অফিশিয়াল টেলিগ্রাম: <a href="${state.telegramSupportLink}" target="_blank" style="color:#1d4ed8; font-weight:700;">${state.telegramSupportLink}</a></div>`;
+      } else {
+        supHtml += `<div>অফিশিয়াল টেলিগ্রাম: এখনো লিংক সেট করা হয়নি</div>`;
+      }
+      if (activeImos.length > 0) {
+        supHtml += `<div>চালু Imo নম্বর: <strong>${activeImos.map(x => x.num).join(', ')}</strong></div>`;
+      } else {
+        supHtml += `<div>চালু Imo নম্বর: বর্তমানে কোনো Imo নম্বর চালু নেই</div>`;
+      }
+      document.getElementById('depositSupportBox').innerHTML = supHtml;
+    }
+
+    function copyDepositNumber() {
+      const num = document.getElementById('depActiveNumberView').innerText;
+      if (!num || num.includes('কোনো')) return alert('কপি করার মতো নম্বর নেই।');
+      navigator.clipboard.writeText(num);
+      alert('নম্বর কপি হয়েছে: ' + num);
     }
 
     function openPage(id) {
@@ -675,15 +857,15 @@
           state.adminTrxBank.splice(matchIdx, 1);
 
           if (item.requiredAmount && matched.amount < item.requiredAmount) {
-            state.depositBalance += Number(matched.amount);
+            state.depositBalance = Number((state.depositBalance + Number(matched.amount)).toFixed(2));
             showFullPopup(
               'আপনি কম টাকা পেমেন্ট করেছেন!',
-              `আপনার পেমেন্টকৃত ৳${matched.amount} ডিপোজিট (কম ব্যালেন্স) ওয়ালেটে যোগ করা হয়েছে।`
+              `আপনার পেমেন্টকৃত ৳${Number(matched.amount).toFixed(2)} ডিপোজিট ওয়ালেটে যোগ করা হয়েছে।`
             );
           } else {
             if (item.mode === 'deposit') {
-              state.depositBalance += Number(matched.amount);
-              showFullPopup('পেমেন্ট সফল হয়েছে!', `৳${matched.amount} আপনার ডিপোজিট ওয়ালেটে যোগ হয়েছে।`);
+              state.depositBalance = Number((state.depositBalance + Number(matched.amount)).toFixed(2));
+              showFullPopup('পেমেন্ট সফল হয়েছে!', `৳${Number(matched.amount).toFixed(2)} আপনার ডিপোজিট ওয়ালেটে যোগ হয়েছে।`);
             } else {
               showFullPopup('অর্ডার সম্পন্ন হয়েছে!', `${item.title} সফলভাবে কনফার্ম করা হয়েছে।`);
             }
@@ -725,9 +907,11 @@
         id: Date.now(),
         uid: state.uid,
         email,
-        rate: state.gmailRate,
+        rate: Number(state.gmailRate),
         status: 'Pending'
       });
+      state.completedTasksCount += 1;
+      pushAiNotification(`জিমেইল সেল জমা দিয়েছেন: ${email}`);
 
       state.passUsageCount += 1;
       if (!state.fixedPassMode && state.passUsageCount >= 3) {
@@ -743,34 +927,75 @@
     }
 
     function submitWhatsappSell() {
-      const count = document.getElementById('waCountInput').value;
+      const count = parseInt(document.getElementById('waCountInput').value, 10);
       const imo = document.getElementById('waImoInput').value.trim();
-      if (!count || !imo) return alert('সংখ্যা এবং Imo নম্বর দিন।');
-      alert(`সাবমিট হয়েছে! আপনার UID: ${state.uid} — অ্যাডমিনকে দিলে ব্যালেন্স যোগ করা হবে।`);
+      if (!count || count < 1 || !imo) return alert('কয়টা (পরিমাণ) এবং Imo নম্বর দিন।');
+
+      state.whatsappSales.unshift({
+        id: Date.now(),
+        uid: state.uid,
+        number: imo,
+        quantity: count,
+        time: new Date().toLocaleString('bn-BD'),
+        status: 'Pending'
+      });
+      state.completedTasksCount += 1;
+      pushAiNotification(`WhatsApp সেল রিকোয়েস্ট দিয়েছেন: ${imo} (কয়টা: ${count})`);
+
       document.getElementById('waCountInput').value = '';
       document.getElementById('waImoInput').value = '';
+      persist();
+      alert(`সাবমিট হয়েছে! আপনার UID: ${state.uid} — অ্যাডমিন প্যানেলে লিস্ট যুক্ত হয়েছে।`);
     }
 
     function submitDepositTrx() {
+      const agreed = document.getElementById('depTermsCheck').checked;
+      if (!agreed) {
+        return alert('অনুগ্রহ করে শর্তের টিক চিহ্ন (✓) দিন: কম টাকা পেমেন্ট করলে অর্ধেক ব্যালেন্স কিংবা তার চেয়েও কম ব্যালেন্স আসতে পারে।');
+      }
+
+      const sel = document.getElementById('depAmountSelect');
+      const selectedAmt = sel.value === 'custom'
+        ? parseFloat(document.getElementById('depCustomAmountInput').value)
+        : parseFloat(sel.value);
+
+      if (!selectedAmt || isNaN(selectedAmt) || selectedAmt <= 0) {
+        return alert('প্রথমে সঠিক ডিপোজিটের পরিমাণ সিলেক্ট বা লিখুন।');
+      }
+
       const trx = document.getElementById('depTrxInput').value.trim();
       if (!trx) return alert('Transaction ID লিখুন।');
       document.getElementById('depTrxInput').value = '';
+      document.getElementById('depTermsCheck').checked = false;
 
       const matchIdx = state.adminTrxBank.findIndex(b => b.trxId === trx);
       if (matchIdx !== -1) {
         const matched = state.adminTrxBank[matchIdx];
         state.adminTrxBank.splice(matchIdx, 1);
-        state.depositBalance += Number(matched.amount);
-        persist();
-        showFullPopup('ডিপোজিট সফল হয়েছে!', `৳${matched.amount} আপনার ডিপোজিট ওয়ালেটে যোগ করা হয়েছে।`);
+
+        if (matched.amount < selectedAmt) {
+          state.depositBalance = Number((state.depositBalance + Number(matched.amount)).toFixed(2));
+          pushAiNotification(`কম টাকা ডিপোজিট করেছেন (৳${Number(matched.amount).toFixed(2)} / সিলেক্ট ৳${selectedAmt.toFixed(2)})`);
+          persist();
+          showFullPopup(
+            'আপনি কম টাকা পেমেন্ট করেছেন!',
+            `আপনি ৳${selectedAmt.toFixed(2)} সিলেক্ট করেছিলেন কিন্তু ৳${Number(matched.amount).toFixed(2)} পেমেন্ট করেছেন। কম ব্যালেন্স হিসেবে ডিপোজিট ওয়ালেটে যোগ হয়েছে।`
+          );
+        } else {
+          state.depositBalance = Number((state.depositBalance + Number(matched.amount)).toFixed(2));
+          pushAiNotification(`ডিপোজিট সফল: ৳${Number(matched.amount).toFixed(2)}`);
+          persist();
+          showFullPopup('ডিপোজিট সফল হয়েছে!', `৳${Number(matched.amount).toFixed(2)} আপনার ডিপোজিট ওয়ালেটে যোগ করা হয়েছে।`);
+        }
       } else {
         state.pendingItems.unshift({
           id: Date.now(),
           mode: 'deposit',
           trx: trx,
-          title: 'ডিপোজিট রিকোয়েস্ট',
-          requiredAmount: 0
+          title: `ডিপোজিট রিকোয়েস্ট (৳${selectedAmt.toFixed(2)})`,
+          requiredAmount: selectedAmt
         });
+        pushAiNotification(`ডিপোজিট পেন্ডিং দিয়েছেন: ৳${selectedAmt.toFixed(2)} | Trx: ${trx}`);
         persist();
         openPage('page-pending');
       }
@@ -801,11 +1026,11 @@
           state.adminTrxBank.splice(matchIdx, 1);
 
           if (matched.amount < price) {
-            state.depositBalance += Number(matched.amount);
+            state.depositBalance = Number((state.depositBalance + Number(matched.amount)).toFixed(2));
             persist();
             showFullPopup(
               'আপনি কম টাকা পেমেন্ট করেছেন!',
-              `প্যাকেজ মূল্য ৳${price}, কিন্তু আপনি ৳${matched.amount} পেমেন্ট করেছেন। টাকাটি ডিপোজিট ওয়ালেটে যোগ হয়েছে।`
+              `প্যাকেজ মূল্য ৳${price.toFixed(2)}, কিন্তু আপনি ৳${Number(matched.amount).toFixed(2)} পেমেন্ট করেছেন। টাকাটি ডিপোজিট ওয়ালেটে যোগ হয়েছে।`
             );
           } else {
             persist();
@@ -824,44 +1049,51 @@
         }
       } else if (wallet === 'deposit') {
         if (state.depositBalance < price) return alert('ডিপোজিট ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।');
-        state.depositBalance -= price;
+        state.depositBalance = Number((state.depositBalance - price).toFixed(2));
         persist();
         alert('ডিপোজিট ওয়ালেট থেকে টপ-আপ সফল হয়েছে!');
       } else {
         if (state.mainBalance < price) return alert('মেইন ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।');
-        state.mainBalance -= price;
+        state.mainBalance = Number((state.mainBalance - price).toFixed(2));
         persist();
         alert('মেইন ওয়ালেট থেকে টপ-আপ সফল হয়েছে!');
       }
     }
 
     function calcPromoTotal() {
-      let c = parseInt(document.getElementById('promoWorkerCount').value) || 0;
-      if (c > 100) {
-        c = 100;
-        document.getElementById('promoWorkerCount').value = 100;
-      }
-      document.getElementById('promoTotalCost').innerText = c * 3;
+      const c = parseInt(document.getElementById('promoWorkerCount').value, 10) || 0;
+      const validC = c > 0 ? c : 0;
+      const total = validC * 3;
+      const userShare = validC * 2;
+      const appProfit = validC * 1;
+      document.getElementById('promoTotalCost').innerText = total.toFixed(2);
+      document.getElementById('promoUserShare').innerText = userShare.toFixed(2);
+      document.getElementById('promoAppProfit').innerText = appProfit.toFixed(2);
     }
 
     function submitPromoteRequest() {
       const type = document.getElementById('promoTaskType').value;
-      const count = parseInt(document.getElementById('promoWorkerCount').value) || 0;
+      const count = parseInt(document.getElementById('promoWorkerCount').value, 10) || 0;
       const link = document.getElementById('promoTaskLink').value.trim();
-      const totalCost = count * 3;
+      const totalCost = Number((count * 3).toFixed(2));
+      const userShare = Number((count * 2).toFixed(2));
+      const appProfit = Number((count * 1).toFixed(2));
 
-      if (!link || count < 1 || count > 100) {
-        return alert('সঠিক লিংক এবং ১ থেকে ১০০ এর মধ্যে সংখ্যা দিন।');
+      if (!link || count < 1) {
+        return alert('সঠিক লিংক এবং কমপক্ষে ১ জন কাজ করার সংখ্যা দিন।');
       }
       if (state.depositBalance < totalCost) {
         return alert('ডিপোজিট ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।');
       }
-      state.depositBalance -= totalCost;
+
+      state.depositBalance = Number((state.depositBalance - totalCost).toFixed(2));
+      pushAiNotification(`প্রমোট অর্ডার দিয়েছেন (${type}, ${count} জন | মোট ৳${totalCost.toFixed(2)} | ইউজার ৳${userShare.toFixed(2)} | অ্যাপ লাভ ৳${appProfit.toFixed(2)})`);
+
       document.getElementById('promoWorkerCount').value = '';
       document.getElementById('promoTaskLink').value = '';
-      document.getElementById('promoTotalCost').innerText = '0';
+      calcPromoTotal();
       persist();
-      alert('প্রমোট অর্ডার সফল হয়েছে!');
+      alert(`প্রমোট অর্ডার সফল হয়েছে! মোট ৳${totalCost.toFixed(2)} কাটা হয়েছে (ইউজার ৳${userShare.toFixed(2)} + অ্যাপ লাভ ৳${appProfit.toFixed(2)})।`);
     }
 
     function submitWithdrawRequest() {
@@ -872,12 +1104,14 @@
       if (!method) return alert('বর্তমানে কোনো উইথড্র মেথড চালু নেই।');
       if (!phone || isNaN(amount)) return alert('নম্বর ও টাকার পরিমাণ দিন।');
       if (amount < state.wdMin || amount > state.wdMax) {
-        return alert(`উইথড্র পরিমাণ ৳${state.wdMin} থেকে ৳${state.wdMax} এর মধ্যে হতে হবে।`);
+        return alert(`উইথড্র পরিমাণ ৳${Number(state.wdMin).toFixed(2)} থেকে ৳${Number(state.wdMax).toFixed(2)} এর মধ্যে হতে হবে।`);
       }
       if (state.mainBalance < amount) {
         return alert('মেইন ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।');
       }
-      state.mainBalance -= amount;
+
+      state.mainBalance = Number((state.mainBalance - amount).toFixed(2));
+      pushAiNotification(`উইথড্র রিকোয়েস্ট দিয়েছেন: ৳${amount.toFixed(2)} (${method} - ${phone})`);
       document.getElementById('wdPhoneInput').value = '';
       document.getElementById('wdAmountInput').value = '';
       persist();
@@ -897,21 +1131,26 @@
       box.innerHTML += `<div class="msg user">${q}</div>`;
       inp.value = '';
 
+      pushAiNotification(`AI সাপোর্টে প্রশ্ন করেছেন: "${q}"`);
+
       let ans = '';
-      if (q.includes('ট্রানজেকশন') || q.includes('হচ্ছে না কেন')) {
-        ans = 'আমাদের সার্ভার অত উন্নত না, আমাদের সার্ভারে সর্বোচ্চ পাঁচটার মধ্যেও আপনার ট্রানজেকশনটি নিয়ে নেওয়া হবে। যদি আপনি সঠিক ট্রানজেকশন দেন ইনশাআল্লাহ আপনার ট্রানজেকশন এখন না হলেও আগামী ২৪ ঘণ্টার মধ্যে ট্রানজেকশন হয়ে যাবে। এছাড়া আপনার মোবাইলের সার্ভারের একটু সমস্যার কারণে দেরি হতে পারে।';
-      } else if (q.includes('বানিয়েছে')) {
-        ans = 'এই Taskplay BD অ্যাপটি তৈরি করেছেন Momin Hossin।';
-      } else if (q.includes('WhatsApp')) {
-        ans = `WhatsApp সেল করার পর আপনার UID (${state.uid}) অ্যাডমিনকে দিন। ${state.aiUpdate}`;
+      if (q.includes('WhatsApp')) {
+        ans = 'WhatsApp সেল করলে সাধারণত ১০ মিনিটের মতো সময় লাগতে পারে। আপনার UID অ্যাডমিনকে দিয়ে রাখুন।';
+      } else if (q.includes('৫টা') || q.includes('পাঁচটা')) {
+        ans = '৫টা বেজে গেলেও যদি এখনো না পেয়ে থাকেন, তবে সিস্টেমে যাচাই/সার্ভার চেক করা হচ্ছে—সঠিক তথ্য থাকলে ধৈর্য ধরে অপেক্ষা করুন।';
+      } else if (q.includes('দেরি') || q.includes('সার্ভার')) {
+        ans = state.aiUpdate;
+      } else if (q.includes('ডিপোজিট')) {
+        ans = `ডিপোজিট না এলে আপনার UID (${state.uid}) ও পেমেন্ট তথ্য ডিপোজিট সাপোর্টে দেওয়া টেলিগ্রাম বা চালু Imo নম্বরে যোগাযোগ করুন।`;
       } else {
         ans = state.aiUpdate;
       }
 
+      persist();
       setTimeout(() => {
         box.innerHTML += `<div class="msg bot">${ans}</div>`;
         box.scrollTop = box.scrollHeight;
-      }, 300);
+      }, 250);
     }
 
     let adminTaps = 0;
@@ -933,9 +1172,12 @@
       document.querySelectorAll('.adm-tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(sectionId).classList.add('active');
       btnEl.classList.add('active');
+      loadAdminPanel();
     }
 
     function loadAdminPanel() {
+      processDelayedBalanceEntries();
+
       document.getElementById('admWdMin').value = state.wdMin;
       document.getElementById('admWdMax').value = state.wdMax;
       document.getElementById('admGmailRate').value = state.gmailRate;
@@ -943,19 +1185,31 @@
       document.getElementById('admBkashOn').value = String(state.bkashOn);
       document.getElementById('admNagadNum').value = state.nagadNum;
       document.getElementById('admNagadOn').value = String(state.nagadOn);
+
+      document.getElementById('admImo1Num').value = state.imoList[0]?.num || '';
+      document.getElementById('admImo1On').value = String(Boolean(state.imoList[0]?.enabled));
+      document.getElementById('admImo2Num').value = state.imoList[1]?.num || '';
+      document.getElementById('admImo2On').value = String(Boolean(state.imoList[1]?.enabled));
+      document.getElementById('admImo3Num').value = state.imoList[2]?.num || '';
+      document.getElementById('admImo3On').value = String(Boolean(state.imoList[2]?.enabled));
+
       document.getElementById('admGmailPass').value = state.gmailPass;
       document.getElementById('admFixedPassMode').value = String(state.fixedPassMode);
       document.getElementById('admNoticeText').value = state.notice;
       document.getElementById('admAiUpdateText').value = state.aiUpdate;
 
       renderAdminTrxList();
+      renderAdminWaSales();
+      renderFreePromoHistory();
+      renderBalanceQueueList();
+      renderAiNotifications();
 
       const gq = document.getElementById('admGmailQueue');
       gq.innerHTML = '';
       state.gmailSubmissions.forEach((g, i) => {
         if (g.status === 'Pending') {
           gq.innerHTML += `<div style="padding:5px 0; border-bottom:1px solid #e2e8f0;">
-            ${g.email} (৳${g.rate})
+            ${g.email} (৳${Number(g.rate).toFixed(2)})
             <button class="btn btn-sm btn-success" onclick="decideGmail(${i}, 'Completed')">Complete</button>
             <button class="btn btn-sm btn-danger" onclick="decideGmail(${i}, 'Cancelled')">Cancel</button>
           </div>`;
@@ -970,7 +1224,7 @@
       if (!trxId || isNaN(amount) || amount <= 0) {
         return alert('সঠিক ট্রানজেকশন আইডি এবং টাকার পরিমাণ দিন।');
       }
-      state.adminTrxBank.unshift({ trxId, amount });
+      state.adminTrxBank.unshift({ trxId, amount: Number(amount.toFixed(2)) });
       document.getElementById('admNewTrxId').value = '';
       document.getElementById('admNewTrxAmount').value = '';
       persist();
@@ -980,10 +1234,11 @@
 
     function renderAdminTrxList() {
       const list = document.getElementById('admSavedTrxList');
+      if (!list) return;
       list.innerHTML = state.adminTrxBank.length ? '' : 'কোনো ট্রানজেকশন অ্যাড করা নেই।';
       state.adminTrxBank.forEach((t, i) => {
         list.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0;">
-          <div>Trx: <strong>${t.trxId}</strong> | ৳${t.amount}</div>
+          <div>Trx: <strong>${t.trxId}</strong> | ৳${Number(t.amount).toFixed(2)}</div>
           <button class="btn btn-sm btn-danger" onclick="deleteAdminTrx(${i})">Delete</button>
         </div>`;
       });
@@ -995,20 +1250,247 @@
       renderAdminTrxList();
     }
 
+    function renderAdminWaSales() {
+      const box = document.getElementById('admWaSalesList');
+      if (!box) return;
+      if (!state.whatsappSales.length) {
+        box.innerHTML = 'এখনো কোনো WhatsApp সেল রিকোয়েস্ট আসেনি।';
+        return;
+      }
+      box.innerHTML = state.whatsappSales.map((item, idx) => `
+        <div style="padding:8px 0; border-bottom:1px solid #e2e8f0;">
+          <div><strong>নম্বর:</strong> ${item.number} | <strong>কয়টা:</strong> ${item.quantity}</div>
+          <div><small>UID: ${item.uid} | সময়: ${item.time} | স্ট্যাটাস: ${item.status}</small></div>
+          <button class="btn btn-sm btn-success" onclick="markWaSaleDone(${idx})">Done</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteWaSale(${idx})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function markWaSaleDone(idx) {
+      if (state.whatsappSales[idx]) {
+        state.whatsappSales[idx].status = 'Completed';
+        persist();
+        renderAdminWaSales();
+      }
+    }
+
+    function deleteWaSale(idx) {
+      state.whatsappSales.splice(idx, 1);
+      persist();
+      renderAdminWaSales();
+    }
+
+    function admGrantFreePromote() {
+      const type = document.getElementById('admFreePromoType').value;
+      const count = parseInt(document.getElementById('admFreePromoCount').value, 10);
+      const link = document.getElementById('admFreePromoLink').value.trim();
+
+      if (!count || count < 1 || !link) {
+        return alert('সঠিক সংখ্যা (যেমন ১ থেকে ৫০০+) এবং লিংক দিন।');
+      }
+
+      state.freePromotions.unshift({
+        id: Date.now(),
+        type,
+        count,
+        link,
+        time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+      });
+      pushAiNotification(`অ্যাডমিন ${count} জনের জন্য ফ্রি প্রমোট দিয়েছেন (${type})`);
+
+      document.getElementById('admFreePromoCount').value = '';
+      document.getElementById('admFreePromoLink').value = '';
+      persist();
+      renderFreePromoHistory();
+      alert(`${count} জনের জন্য ফ্রি প্রমোট চালু হয়েছে!`);
+    }
+
+    function renderFreePromoHistory() {
+      const box = document.getElementById('admFreePromoHistory');
+      if (!box) return;
+      if (!state.freePromotions.length) {
+        box.innerHTML = 'কোনো ফ্রি প্রমোট দেওয়া হয়নি।';
+        return;
+      }
+      box.innerHTML = state.freePromotions.map((p, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #e2e8f0;">
+          <div><strong>${p.count} জন</strong> — ${p.type}<br><small>${p.link} (${p.time})</small></div>
+          <button class="btn btn-sm btn-danger" onclick="deleteFreePromo(${idx})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteFreePromo(idx) {
+      state.freePromotions.splice(idx, 1);
+      persist();
+      renderFreePromoHistory();
+    }
+
+    function saveAndAutoClearTelegram() {
+      const inputEl = document.getElementById('admTelegramInput');
+      const link = inputEl.value.trim();
+      if (!link) return alert('টেলিগ্রাম লিংক দিন।');
+
+      state.telegramSupportLink = link;
+      inputEl.value = '';
+      persist();
+      alert('টেলিগ্রাম লিংক সেভ হয়েছে এবং অ্যাডমিন বক্স থেকে অটো মুছে ফেলা হয়েছে!');
+    }
+
+    function saveAdminImoConfig() {
+      state.imoList = [
+        {
+          num: document.getElementById('admImo1Num').value.trim(),
+          enabled: document.getElementById('admImo1On').value === 'true'
+        },
+        {
+          num: document.getElementById('admImo2Num').value.trim(),
+          enabled: document.getElementById('admImo2On').value === 'true'
+        },
+        {
+          num: document.getElementById('admImo3Num').value.trim(),
+          enabled: document.getElementById('admImo3On').value === 'true'
+        }
+      ];
+      persist();
+      alert('Imo সেটিংস সেভ হয়েছে।');
+    }
+
+    function admQueueBalanceChange() {
+      const uid = document.getElementById('admTargetUid').value.trim();
+      const wallet = document.getElementById('admBalWallet').value;
+      const op = document.getElementById('admBalOp').value;
+      const amt = parseFloat(document.getElementById('admAddAmt').value);
+
+      if (!uid || isNaN(amt) || amt <= 0) {
+        return alert('সঠিক UID এবং ০ এর বেশি পরিমাণ দিন (যেমন 0.50 বা 90)।');
+      }
+
+      const signed = op === 'plus' ? Number(amt.toFixed(2)) : Number((-amt).toFixed(2));
+      state.balanceEntries.unshift({
+        id: Date.now(),
+        uid,
+        wallet,
+        op,
+        amount: Number(amt.toFixed(2)),
+        signedAmount: signed,
+        createdAt: Date.now(),
+        settleAt: Date.now() + FIVE_MIN_MS,
+        settled: false
+      });
+
+      document.getElementById('admAddAmt').value = '';
+      persist();
+      renderBalanceQueueList();
+      alert(`${op === 'plus' ? 'যোগ (+)' : 'বিয়োগ (-)'} ৳${amt.toFixed(2)} ৫ মিনিট ডিলেতে যুক্ত হয়েছে। ৫ মিনিট পর চূড়ান্ত হবে।`);
+    }
+
+    function editBalanceEntryAmount(idx) {
+      const entry = state.balanceEntries[idx];
+      if (!entry) return;
+      const newAbsStr = prompt('নতুন পরিমাণ লিখুন (কম দিলে ব্যালেন্স কমে যাবে, যেমন 90 বা 0.50):', String(entry.amount));
+      if (newAbsStr === null) return;
+      const newAbs = parseFloat(newAbsStr);
+      if (isNaN(newAbs) || newAbs < 0) return alert('সঠিক পরিমাণ দিন।');
+
+      const newSigned = entry.op === 'plus' ? Number(newAbs.toFixed(2)) : Number((-newAbs).toFixed(2));
+      const diff = Number((newSigned - entry.signedAmount).toFixed(2));
+
+      if (entry.settled && entry.uid === state.uid) {
+        if (entry.wallet === 'main') {
+          state.mainBalance = Number((state.mainBalance + diff).toFixed(2));
+        } else {
+          state.depositBalance = Number((state.depositBalance + diff).toFixed(2));
+        }
+      }
+
+      entry.amount = Number(newAbs.toFixed(2));
+      entry.signedAmount = newSigned;
+      persist();
+      renderBalanceQueueList();
+      alert('পরিমাণ আপডেট করা হয়েছে।');
+    }
+
+    function deleteBalanceEntry(idx) {
+      const entry = state.balanceEntries[idx];
+      if (!entry) return;
+
+      if (entry.settled && entry.uid === state.uid) {
+        if (entry.wallet === 'main') {
+          state.mainBalance = Number((state.mainBalance - entry.signedAmount).toFixed(2));
+        } else {
+          state.depositBalance = Number((state.depositBalance - entry.signedAmount).toFixed(2));
+        }
+      }
+
+      state.balanceEntries.splice(idx, 1);
+      persist();
+      renderBalanceQueueList();
+      alert('এন্ট্রি ডিলিট করা হয়েছে এবং সংশ্লিষ্ট ব্যালেন্স সমন্বয় করা হয়েছে।');
+    }
+
+    function renderBalanceQueueList() {
+      const box = document.getElementById('admBalanceQueueList');
+      if (!box) return;
+      if (!state.balanceEntries.length) {
+        box.innerHTML = 'কোনো ব্যালেন্স এন্ট্রি নেই।';
+        return;
+      }
+
+      const now = Date.now();
+      box.innerHTML = state.balanceEntries.map((e, idx) => {
+        const remSec = Math.max(0, Math.ceil((e.settleAt - now) / 1000));
+        const remMin = Math.floor(remSec / 60);
+        const remS = remSec % 60;
+        const statusLabel = e.settled
+          ? '<span style="color:#15803d; font-weight:700;">চূড়ান্ত (Settled)</span>'
+          : `<span style="color:#b45309; font-weight:700;">৫ মিনিট ডিলে বাকি: ${remMin}মি ${remS}সে</span>`;
+
+        return `<div style="padding:8px 0; border-bottom:1px solid #e2e8f0;">
+          <div><strong>UID:</strong> ${e.uid} | <strong>${e.wallet === 'main' ? 'মেইন' : 'ডিপোজিট'}</strong> | <strong>${e.op === 'plus' ? '+' : '-'}৳${Number(e.amount).toFixed(2)}</strong></div>
+          <div><small>${statusLabel}</small></div>
+          <button class="btn btn-sm btn-warning" onclick="editBalanceEntryAmount(${idx})">এডিট / কমান</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteBalanceEntry(${idx})">Delete</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderAiNotifications() {
+      const box = document.getElementById('admAiNotificationFeed');
+      if (!box) return;
+      if (!state.aiNotifications.length) {
+        box.innerHTML = 'এখনো কোনো AI নোটিফিকেশন নেই।';
+        return;
+      }
+      box.innerHTML = state.aiNotifications.map(n => `
+        <div style="padding:6px 0; border-bottom:1px solid #e2e8f0;">
+          <div><strong>${n.uid}</strong> <span class="badge badge-paid">${n.regularStatus}</span> <small>(${n.time})</small></div>
+          <div>${n.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearAiNotifications() {
+      state.aiNotifications = [];
+      persist();
+      renderAiNotifications();
+    }
+
     function decideGmail(idx, decision) {
       const item = state.gmailSubmissions[idx];
       item.status = decision;
       if (decision === 'Completed') {
-        state.mainBalance += Number(item.rate);
+        state.mainBalance = Number((state.mainBalance + Number(item.rate)).toFixed(2));
       }
       persist();
       loadAdminPanel();
     }
 
     function saveAdminRates() {
-      state.wdMin = parseFloat(document.getElementById('admWdMin').value) || 100;
-      state.wdMax = parseFloat(document.getElementById('admWdMax').value) || 1000;
-      state.gmailRate = parseFloat(document.getElementById('admGmailRate').value) || 15;
+      state.wdMin = parseFloat(document.getElementById('admWdMin').value) || 100.00;
+      state.wdMax = parseFloat(document.getElementById('admWdMax').value) || 1000.00;
+      state.gmailRate = parseFloat(document.getElementById('admGmailRate').value) || 15.00;
       persist();
       alert('রেট সেভ হয়েছে।');
     }
@@ -1031,27 +1513,20 @@
       alert('জিমেইল পাসওয়ার্ড আপডেট হয়েছে।');
     }
 
-    function admAddBalanceToUid() {
-      const uid = document.getElementById('admTargetUid').value.trim();
-      const wallet = document.getElementById('admBalWallet').value;
-      const amt = parseFloat(document.getElementById('admAddAmt').value);
-      if (!uid || isNaN(amt)) return alert('UID এবং টাকা দিন।');
-      if (uid === state.uid) {
-        if (wallet === 'main') state.mainBalance += amt;
-        else state.depositBalance += amt;
-        persist();
-        alert(`৳${amt} যোগ করা হয়েছে।`);
-      } else {
-        alert('বর্তমান সেশনে সক্রিয় UID হলো ' + state.uid);
-      }
-    }
-
     function saveAdminAiNotice() {
       state.notice = document.getElementById('admNoticeText').value.trim() || state.notice;
       state.aiUpdate = document.getElementById('admAiUpdateText').value.trim() || state.aiUpdate;
       persist();
       alert('AI ও নোটিশ আপডেট হয়েছে।');
     }
+
+    setInterval(() => {
+      processDelayedBalanceEntries();
+      const adminPage = document.getElementById('page-admin');
+      if (adminPage && adminPage.classList.contains('active')) {
+        renderBalanceQueueList();
+      }
+    }, 5000);
 
     if (state.loggedIn && state.registeredUser) {
       showMainApp();

@@ -227,6 +227,11 @@
       </div>
 
       <div class="menu-grid">
+        <div class="menu-card" onclick="openPage('page-tasks')">
+          <div class="menu-icon">✅</div>
+          <div class="menu-title">Tasks</div>
+          <div class="menu-sub">কাজ করুন ও আয় দেখুন</div>
+        </div>
         <div class="menu-card" onclick="openPage('page-gmail')">
           <div class="menu-icon">📧</div>
           <div class="menu-title">Gmail Sell</div>
@@ -235,7 +240,7 @@
         <div class="menu-card" onclick="openPage('page-promote')">
           <div class="menu-icon">📣</div>
           <div class="menu-title">Promote Task</div>
-          <div class="menu-sub">৳৩/জন (ইউজার ৳২ | অ্যাপ ৳১)</div>
+          <div class="menu-sub">ডিপোজিট ব্যালেন্স দিয়ে নিন</div>
         </div>
         <div class="menu-card" onclick="openPage('page-whatsapp')">
           <div class="menu-icon">💬</div>
@@ -281,6 +286,18 @@
       </div>
     </div>
 
+    <!-- TASKS PAGE -->
+    <div id="page-tasks" class="page">
+      <div class="card">
+        <h3>✅ Tasks (চলমান প্রমোট টাস্ক)</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+          ডিপোজিট ব্যালেন্স দিয়ে যে প্রমোট টাস্কগুলো নেওয়া হয়েছে সেগুলো নিচে দেখা যাচ্ছে:
+        </p>
+        <div id="activePromoteTasksList"></div>
+      </div>
+      <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ হোমে ফিরে যান</button>
+    </div>
+
     <!-- GMAIL SELL PAGE -->
     <div id="page-gmail" class="page">
       <div class="card">
@@ -317,38 +334,37 @@
       <button class="btn" style="background:#64748b;" onclick="openPage('page-gmail')">⬅ Gmail Sell-এ ফিরে যান</button>
     </div>
 
-    <!-- PROMOTE TASK PAGE -->
+    <!-- PROMOTE TASK PAGE (DEPOSIT BALANCE CHECK + COUNT + LINK + PHOTO + APP LINK + APP NAME) -->
     <div id="page-promote" class="page">
       <div class="card">
         <h3>📣 Promote Task</h3>
         <div id="promoteVideoContainer"></div>
-        <p style="font-size:12px; color:var(--danger);">* প্রতি প্রমোট টাস্কে ৩.০০ টাকা কাটবে—কাজ করা ইউজার পাবেন ২.০০ টাকা আর অ্যাপের লাভ থাকবে ১.০০ টাকা।</p>
-
-        <label>টাস্কের ধরন নির্ধারণ করুন</label>
-        <select id="promoTaskType">
-          <option value="YouTube Subscribe">YouTube Subscribe</option>
-          <option value="YouTube View">YouTube View</option>
-          <option value="YouTube Follow">YouTube Follow</option>
-          <option value="TikTok Follow">TikTok Follow</option>
-          <option value="TikTok View">TikTok View</option>
-          <option value="Download">Download</option>
-          <option value="App Promote">App Promote</option>
-          <option value="Other Task">Other Task</option>
-        </select>
-
-        <label>কতজন কাজ করবে? (প্রতিজনে ৩.০০ টাকা: ইউজার ২.০০ টাকা + অ্যাপ ১.০০ টাকা)</label>
-        <input type="number" id="promoWorkerCount" min="1" placeholder="কতজন কাজ করবে লিখুন" oninput="calcPromoTotal()">
-
-        <label>টাস্ক লিংক দিন</label>
-        <input type="url" id="promoTaskLink" placeholder="https://...">
-
-        <div class="sub-panel">
-          <div>মোট খরচ: <strong style="color:var(--primary);">৳ <span id="promoTotalCost">0.00</span></strong></div>
-          <div>ইউজারদের মোট পাবে: <strong>৳ <span id="promoUserShare">0.00</span></strong> (প্রতিজন ৳2.00)</div>
-          <div>অ্যাপের মোট লাভ: <strong>৳ <span id="promoAppProfit">0.00</span></strong> (প্রতিজন ৳1.00)</div>
+        <div class="sub-panel" style="background:#eff6ff; border-color:#93c5fd;">
+          💳 আপনার বর্তমান ডিপোজিট ব্যালেন্স: <strong style="color:var(--primary);">৳ <span id="promoDepositAvailView">0.00</span></strong>
+          <div style="font-size:11px; color:#334155; margin-top:2px;">* ডিপোজিট ব্যালেন্স থাকলেই প্রমোট টাস্ক নিতে পারবেন। (প্রতিজনে ৩.০০ টাকা: ইউজার ২.০০ টাকা + অ্যাপ ১.০০ টাকা)</div>
         </div>
 
-        <button class="btn btn-accent" onclick="submitPromoteRequest()">অর্ডার সাবমিট করুন</button>
+        <label>কয়জনের জন্য নিবেন? (সংখ্যা লিখুন)</label>
+        <input type="number" id="promoWorkerCount" min="1" placeholder="যেমন: 10 বা 50" oninput="calcPromoTotal()">
+
+        <label>টাস্ক / প্রমোট লিংক দিন</label>
+        <input type="url" id="promoTaskLink" placeholder="https://...">
+
+        <label>প্রমাণ হিসেবে একটা ছবি সিলেক্ট করুন</label>
+        <input type="file" id="promoProofImageInput" accept="image/*" onchange="handlePromoProofImage(this)">
+        <div id="promoProofPreviewBox" style="margin-top:8px;"></div>
+
+        <label>অ্যাপের লিংক দিন</label>
+        <input type="url" id="promoAppLinkInput" placeholder="https://play.google.com/store/apps/...">
+
+        <label>অ্যাপের নাম লিখুন</label>
+        <input type="text" id="promoAppNameInput" placeholder="অ্যাপের নাম লিখুন">
+
+        <div class="sub-panel">
+          <div>মোট প্রয়োজনীয় ডিপোজিট ব্যালেন্স: <strong style="color:var(--primary);">৳ <span id="promoTotalCost">0.00</span></strong></div>
+        </div>
+
+        <button type="button" class="btn btn-accent" onclick="submitPromoteRequest()">প্রমোট সম্পন্ন করুন</button>
       </div>
       <button class="btn" style="background:#64748b;" onclick="openPage('page-home')">⬅ হোমে ফিরে যান</button>
     </div>
@@ -800,7 +816,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'taskplay_bd_final_v23';
+    const STORAGE_KEY = 'taskplay_bd_final_v24';
     const AUTO_PASS_POOL = ['BDTask@901', 'PlayEarn@772', 'Taskbd@554', 'TopupBD@319', 'EarnFast@846'];
     const SECRET_ADMIN_KEY = 'TpBD#98xQ!2026mZ';
     const ALL_VIDEO_SECTIONS = ['withdraw', 'deposit', 'gmail', 'promote', 'whatsapp'];
@@ -810,6 +826,8 @@
     const FIVE_YEARS_MS = 5 * 365 * 24 * 60 * 60 * 1000;
 
     let uidCounter = 1000;
+    let currentPromoProofDataUrl = '';
+
     function makeUniqueUid() {
       uidCounter += Math.floor(1 + Math.random() * 9);
       const rand = Math.floor(1000 + Math.random() * 9000);
@@ -865,6 +883,7 @@
       withdrawHistory: [],
       draftWithdraw: null,
       whatsappSales: [],
+      promoteOrders: [],
       freePromotions: [],
       balanceEntries: [],
       aiNotifications: [],
@@ -1282,6 +1301,9 @@
 
       document.getElementById('mainBalance').innerText = Number(state.mainBalance).toFixed(2);
       document.getElementById('depositBalance').innerText = Number(state.depositBalance).toFixed(2);
+      const promoDepEl = document.getElementById('promoDepositAvailView');
+      if (promoDepEl) promoDepEl.innerText = Number(state.depositBalance).toFixed(2);
+
       document.getElementById('appNoticeText').innerText = state.notice;
 
       const banned = isCurrentUserBanned();
@@ -1322,11 +1344,35 @@
       }
 
       renderSectionVideos();
+      renderTasksPage();
       renderGmailHistory();
       renderUserWithdrawHistory();
       renderNotificationPage();
       renderCancelPage();
       renderSupportTeamPage();
+    }
+
+    function renderTasksPage() {
+      const box = document.getElementById('activePromoteTasksList');
+      if (!box) return;
+      const orders = state.promoteOrders || [];
+      if (!orders.length) {
+        box.innerHTML = '<small style="color:#64748b;">এখনো কোনো প্রমোট টাস্ক যুক্ত হয়নি। Promote Task থেকে ডিপোজিট ব্যালেন্স দিয়ে প্রমোট নিতে পারবেন।</small>';
+        return;
+      }
+
+      box.innerHTML = orders.map(o => `
+        <div class="sub-panel" style="border:1px solid #cbd5e1; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>📱 ${o.appName}</strong>
+            <span class="badge badge-paid">${o.workerCount} জন</span>
+          </div>
+          <div style="margin-top:4px; word-break:break-all;"><strong>টাস্ক লিংক:</strong> <a href="${o.taskLink}" target="_blank" style="color:#1d4ed8;">${o.taskLink}</a></div>
+          <div style="word-break:break-all;"><strong>অ্যাপ লিংক:</strong> <a href="${o.appLink}" target="_blank" style="color:#16a34a;">${o.appLink}</a></div>
+          ${o.proofImage ? `<div style="margin-top:6px;"><img src="${o.proofImage}" alt="Proof" style="width:100%; max-height:160px; object-fit:cover; border-radius:8px;"></div>` : ''}
+          <div style="margin-top:4px;"><small style="color:#64748b;">খরচ: ৳${Number(o.totalCost).toFixed(2)} | ${o.time}</small></div>
+        </div>
+      `).join('');
     }
 
     function updateWithdrawFeePreview() {
@@ -1589,7 +1635,6 @@
       alert(`সাবমিট হয়েছে! আপনার UID: ${state.uid}`);
     }
 
-    /* System decides custom amount when user amount differs from bank amount; exact match gives exact amount */
     function computeSystemOwnAmount(selectedAmt, bankAmt) {
       const diff = Math.abs(Number(selectedAmt) - Number(bankAmt));
       const base = Math.max(1, Number(bankAmt) || Number(selectedAmt) || 10);
@@ -2059,42 +2104,84 @@
       }
     }
 
+    function handlePromoProofImage(inputEl) {
+      const file = inputEl.files[0];
+      const box = document.getElementById('promoProofPreviewBox');
+      if (!file) {
+        currentPromoProofDataUrl = '';
+        if (box) box.innerHTML = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentPromoProofDataUrl = e.target.result;
+        if (box) {
+          box.innerHTML = `<img src="${currentPromoProofDataUrl}" alt="Proof Image" style="width:100%; max-height:160px; object-fit:cover; border-radius:10px; border:1px solid #cbd5e1;">`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
     function calcPromoTotal() {
       const c = parseInt(document.getElementById('promoWorkerCount').value, 10) || 0;
       const validC = c > 0 ? c : 0;
-      const total = validC * 3;
-      const userShare = validC * 2;
-      const appProfit = validC * 1;
-      document.getElementById('promoTotalCost').innerText = total.toFixed(2);
-      document.getElementById('promoUserShare').innerText = userShare.toFixed(2);
-      document.getElementById('promoAppProfit').innerText = appProfit.toFixed(2);
+      const total = Number((validC * 3).toFixed(2));
+      const el = document.getElementById('promoTotalCost');
+      if (el) el.innerText = total.toFixed(2);
     }
 
     function submitPromoteRequest() {
       if (isCurrentUserBanned()) return alert('অ্যাকাউন্ট ব্যান অবস্থায় আছে।');
-      const type = document.getElementById('promoTaskType').value;
-      const count = parseInt(document.getElementById('promoWorkerCount').value, 10) || 0;
-      const link = document.getElementById('promoTaskLink').value.trim();
-      const totalCost = Number((count * 3).toFixed(2));
-      const userShare = Number((count * 2).toFixed(2));
-      const appProfit = Number((count * 1).toFixed(2));
 
-      if (!link || count < 1) {
-        return alert('সঠিক লিংক এবং কমপক্ষে ১ জন কাজ করার সংখ্যা দিন।');
+      if (!state.depositBalance || Number(state.depositBalance) <= 0) {
+        return alert('আপনার ডিপোজিট ব্যালেন্স নেই! ডিপোজিট ব্যালেন্স থাকলেই প্রমোট টাস্ক নিতে পারবেন।');
       }
-      if (state.depositBalance < totalCost) {
-        return alert('ডিপোজিট ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই।');
+
+      const workerCount = parseInt(document.getElementById('promoWorkerCount').value, 10) || 0;
+      const taskLink = document.getElementById('promoTaskLink').value.trim();
+      const appLink = document.getElementById('promoAppLinkInput').value.trim();
+      const appName = document.getElementById('promoAppNameInput').value.trim();
+
+      if (workerCount < 1) return alert('কয়জনের জন্য নিবেন সেই সংখ্যা দিন।');
+      if (!taskLink) return alert('টাস্ক লিংক দিন।');
+      if (!currentPromoProofDataUrl) return alert('প্রমাণ হিসেবে একটা ছবি সিলেক্ট করুন।');
+      if (!appLink) return alert('অ্যাপের লিংক দিন।');
+      if (!appName) return alert('অ্যাপের নাম লিখুন।');
+
+      const totalCost = Number((workerCount * 3).toFixed(2));
+      if (Number(state.depositBalance) < totalCost) {
+        return alert(`ডিপোজিট ব্যালেন্স কম আছে! প্রয়োজন ৳${totalCost.toFixed(2)}, আপনার আছে ৳${Number(state.depositBalance).toFixed(2)}।`);
       }
 
       state.depositBalance = Number((state.depositBalance - totalCost).toFixed(2));
-      pushAiNotification(`প্রমোট অর্ডার দিয়েছেন (${type}, ${count} জন | মোট ৳${totalCost.toFixed(2)} | ইউজার ৳${userShare.toFixed(2)} | অ্যাপ লাভ ৳${appProfit.toFixed(2)})`);
+      if (!Array.isArray(state.promoteOrders)) state.promoteOrders = [];
+
+      state.promoteOrders.unshift({
+        id: Date.now(),
+        uid: state.uid,
+        workerCount,
+        taskLink,
+        proofImage: currentPromoProofDataUrl,
+        appLink,
+        appName,
+        totalCost,
+        time: new Date().toLocaleString('bn-BD')
+      });
+
+      pushAiNotification(`প্রমোট সম্পন্ন (${appName} | ${workerCount} জন | ৳${totalCost.toFixed(2)})`);
 
       document.getElementById('promoWorkerCount').value = '';
       document.getElementById('promoTaskLink').value = '';
+      document.getElementById('promoProofImageInput').value = '';
+      document.getElementById('promoProofPreviewBox').innerHTML = '';
+      document.getElementById('promoAppLinkInput').value = '';
+      document.getElementById('promoAppNameInput').value = '';
+      currentPromoProofDataUrl = '';
       calcPromoTotal();
       dismissKeyboard();
       persist();
-      alert(`প্রমোট অর্ডার সফল হয়েছে! মোট ৳${totalCost.toFixed(2)} কাটা হয়েছে।`);
+      alert(`✅ প্রমোট টাস্ক সম্পন্ন হয়েছে! "${appName}" (${workerCount} জন) Tasks অপশনে যুক্ত হয়েছে।`);
+      openPage('page-tasks');
     }
 
     function askAi(q) {

@@ -93,6 +93,8 @@
     .adm-section { display: none; }
     .adm-section.active { display: block; }
 
+    .free-promo-box { background: #fff7ed; border: 1.5px solid #fb923c; border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+
     .chat-box { height: 220px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .msg { padding: 8px 12px; border-radius: 12px; font-size: 13px; max-width: 85%; line-height: 1.4; }
     .msg.bot { background: #e0e7ff; color: #1e1b4b; align-self: flex-start; }
@@ -106,7 +108,7 @@
     .badge-paid { background: #dcfce7; color: #15803d; }
     .badge-cancel { background: #fee2e2; color: #b91c1c; }
 
-    .terms-box { display: flex; align-items: flex-start; gap: 8px; background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 10px; margin-top: 10px; font-size: 12px; color: #7f1d1d; }
+    .terms-box { display: flex; align-items: flex-start; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 10px; margin-top: 10px; font-size: 12px; color: #334155; }
     .terms-box input[type="checkbox"] { width: auto; margin-top: 2px; flex-shrink: 0; }
 
     .sub-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12px; }
@@ -379,25 +381,26 @@
         <div id="depositVideoContainer"></div>
 
         <div id="depositFormInterface">
-          <label>১. প্রথমে ডিপোজিটের পরিমাণ সিলেক্ট করুন (৳)</label>
+          <label>১. ডিপোজিটের পরিমাণ সিলেক্ট করুন (৳)</label>
           <select id="depAmountSelect" onchange="updateDepositStepInfo()">
+            <option value="10">৳ 10.00</option>
             <option value="50">৳ 50.00</option>
             <option value="100">৳ 100.00</option>
             <option value="200">৳ 200.00</option>
             <option value="500">৳ 500.00</option>
-            <option value="custom">অন্য পরিমাণ (পয়সাসহ যেমন 0.50 লিখুন)</option>
+            <option value="custom">অন্য পরিমাণ লিখুন</option>
           </select>
 
           <div id="depCustomAmountBox" style="display:none;">
-            <label>পরিমাণ লিখুন (যেমন: 0.50, 25.50)</label>
-            <input type="number" step="0.01" min="0.50" id="depCustomAmountInput" placeholder="0.50" oninput="updateDepositStepInfo()">
+            <label>পরিমাণ লিখুন (যেমন: 10, 50, 0.50)</label>
+            <input type="number" step="0.01" min="0.01" id="depCustomAmountInput" placeholder="পরিমাণ লিখুন" oninput="updateDepositStepInfo()">
           </div>
 
           <label>২. পেমেন্ট নম্বর ও কপি করুন</label>
           <div id="depositNumbersBox" style="background:#f8fafc; padding:10px; border-radius:10px; font-size:13px; margin-bottom:6px;"></div>
           <div class="copy-strip">
             <div>
-              <small style="color:var(--muted); display:block;">নির্বাচিত পরিমাণ: ৳<span id="depSelectedAmtView">50.00</span></small>
+              <small style="color:var(--muted); display:block;">নির্বাচিত পরিমাণ: ৳<span id="depSelectedAmtView">10.00</span></small>
               <span class="code-text" id="depActiveNumberView">017XXXXXXXX</span>
             </div>
             <button class="btn btn-sm" onclick="copyDepositNumber()">নম্বর কপি</button>
@@ -408,8 +411,8 @@
 
           <div class="terms-box">
             <input type="checkbox" id="depTermsCheck">
-            <label for="depTermsCheck" style="margin:0; font-size:12px; color:#7f1d1d; font-weight:600; cursor:pointer;">
-              কম টাকা পেমেন্ট করলে অর্ধেক ব্যালেন্স কিংবা তার চেয়েও কম ব্যালেন্স আসতে পারে—তাই কম টাকা পেমেন্ট করবেন না।
+            <label for="depTermsCheck" style="margin:0; font-size:12px; color:#334155; font-weight:500; cursor:pointer;">
+              আমি যে অ্যামাউন্ট সিলেক্ট করেছি সিস্টেম তা সঠিকভাবে মনে রাখবে। সঠিক মিললে সেই অ্যামাউন্টই দেবে, আর কম-বেশি দিলে সিস্টেম নিজের ইচ্ছামতো ব্যালেন্স দেবে।
             </label>
           </div>
 
@@ -592,7 +595,7 @@
 
         <div class="admin-tabs">
           <div class="adm-tab-btn active" onclick="switchAdminTab('adm-trx', this)">💳 ট্রানজেকশন</div>
-          <div class="adm-tab-btn" onclick="switchAdminTab('adm-gmail', this)">📧 জিমেইল ও প্রমোট</div>
+          <div class="adm-tab-btn" onclick="switchAdminTab('adm-gmail', this)">📧 জিমেইল ও ফ্রি প্রমোট</div>
           <div class="adm-tab-btn" onclick="switchAdminTab('adm-rates', this)">⚙️ রেট ও পেমেন্ট</div>
           <div class="adm-tab-btn" onclick="switchAdminTab('adm-uid', this)">👤 ব্যালেন্স (৫মি ডিলে)</div>
           <div class="adm-tab-btn" onclick="switchAdminTab('adm-ai', this)">🤖 ২টি AI প্যানেল</div>
@@ -605,8 +608,8 @@
         <div id="adm-trx" class="adm-section active">
           <label>ট্রানজেকশন আইডি (Transaction ID) দিন</label>
           <input type="text" id="admNewTrxId" placeholder="যেমন: 9H7G6F5D4S">
-          <label>কত ব্যালেন্স (পয়সাসহ যেমন 0.50 বা 10) দিন</label>
-          <input type="number" step="0.01" id="admNewTrxAmount" placeholder="যেমন: 0.50 বা 10">
+          <label>কত ব্যালেন্স (যেমন: 10, 50 বা 0.50) দিন</label>
+          <input type="number" step="0.01" id="admNewTrxAmount" placeholder="যেমন: 50 বা 10">
           <button class="btn btn-success" onclick="adminAddTrxRecord()">ট্রানজেকশন অ্যাড করুন ও Notification-এ কোড পাঠান</button>
 
           <label style="margin-top:14px;">অ্যাড করা ট্রানজেকশন ও কোড তালিকা (ভুল হলে Delete করুন)</label>
@@ -621,17 +624,19 @@
 
         <!-- TAB 2: FREE PROMOTE & GMAIL -->
         <div id="adm-gmail" class="adm-section">
-          <label>📣 ফ্রি প্রমোট (১ থেকে ৫০০ জন বা তার বেশি সিলেক্ট করুন)</label>
-          <select id="admFreePromoType">
-            <option value="YouTube Subscribe">YouTube Subscribe</option>
-            <option value="YouTube View">YouTube View</option>
-            <option value="TikTok Follow">TikTok Follow</option>
-            <option value="App Promote">App Promote</option>
-          </select>
-          <input type="number" id="admFreePromoCount" min="1" placeholder="কতজনকে ফ্রি প্রমোট দেবেন (যেমন: 100 বা 500)" style="margin-top:6px;">
-          <input type="url" id="admFreePromoLink" placeholder="টাস্ক লিংক দিন (https://...)" style="margin-top:6px;">
-          <button class="btn btn-success" onclick="admGrantFreePromote()">ফ্রি প্রমোট চালু করুন</button>
-          <div id="admFreePromoHistory" class="sub-panel"></div>
+          <div class="free-promo-box" id="adm-free-promo-section">
+            <label style="margin-top:0; color:#9a3412;">📣 ফ্রি প্রমোট (১ থেকে ৫০০ জন বা তার বেশি সিলেক্ট করুন)</label>
+            <select id="admFreePromoType">
+              <option value="YouTube Subscribe">YouTube Subscribe</option>
+              <option value="YouTube View">YouTube View</option>
+              <option value="TikTok Follow">TikTok Follow</option>
+              <option value="App Promote">App Promote</option>
+            </select>
+            <input type="number" id="admFreePromoCount" min="1" placeholder="কতজনকে ফ্রি প্রমোট দেবেন (যেমন: 100 বা 500)" style="margin-top:6px;">
+            <input type="url" id="admFreePromoLink" placeholder="টাস্ক লিংক দিন (https://...)" style="margin-top:6px;">
+            <button class="btn btn-accent" onclick="admGrantFreePromote()">ফ্রি প্রমোট চালু করুন</button>
+            <div id="admFreePromoHistory" class="sub-panel"></div>
+          </div>
 
           <label style="margin-top:12px;">জিমেইল পাসওয়ার্ড কন্ট্রোল</label>
           <input type="text" id="admGmailPass" placeholder="কাস্টম জিমেইল পাসওয়ার্ড">
@@ -795,7 +800,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'taskplay_bd_final_v21';
+    const STORAGE_KEY = 'taskplay_bd_final_v23';
     const AUTO_PASS_POOL = ['BDTask@901', 'PlayEarn@772', 'Taskbd@554', 'TopupBD@319', 'EarnFast@846'];
     const SECRET_ADMIN_KEY = 'TpBD#98xQ!2026mZ';
     const ALL_VIDEO_SECTIONS = ['withdraw', 'deposit', 'gmail', 'promote', 'whatsapp'];
@@ -853,6 +858,7 @@
       fixedPassMode: false,
       notice: '📢 Taskplay BD-তে স্বাগতম! রেজিস্ট্রেশনে ১ টাকা থেকে ২৫ ডায়মন্ডের কম দামের মধ্যে বোনাস পাবেন।',
       aiUpdate: 'WhatsApp সেল করলে সাধারণত ১০ মিনিটের মতো সময় লাগতে পারে। আর সার্ভার বা দেরির সমস্যার কারণে পেমেন্ট বা ট্রানজেকশন আসতে একটু সময় লাগলে অনুগ্রহ করে অপেক্ষা করুন।',
+      selectedDepositAmount: 10.00,
       adminTrxBank: [],
       depositCodeItems: [],
       cancelledItems: [],
@@ -875,7 +881,6 @@
       awaitingFiveYearExpiryOnOtherTab: null
     };
 
-    /* Aggressive mobile keyboard dismissal */
     function dismissKeyboard() {
       try {
         const active = document.activeElement;
@@ -1288,7 +1293,6 @@
       document.getElementById('currentGmailPass').innerText = state.gmailPass;
       document.getElementById('passUsageCount').innerText = state.passUsageCount;
 
-      /* Hide admin video tab permanently once all 5 section videos are uploaded */
       const videoTabBtn = document.getElementById('admVideoTabBtn');
       const videoSectionEl = document.getElementById('adm-video');
       if (state.videoAdminHidden) {
@@ -1385,20 +1389,31 @@
       });
     }
 
+    function getCurrentSelectedDepositAmount() {
+      const sel = document.getElementById('depAmountSelect');
+      const customInp = document.getElementById('depCustomAmountInput');
+      if (!sel) return Number(state.selectedDepositAmount || 10);
+      if (sel.value === 'custom') {
+        const v = parseFloat(customInp?.value);
+        return !isNaN(v) && v > 0 ? Number(v.toFixed(2)) : 0;
+      }
+      const v = parseFloat(sel.value);
+      return !isNaN(v) && v > 0 ? Number(v.toFixed(2)) : 0;
+    }
+
     function updateDepositStepInfo() {
       const sel = document.getElementById('depAmountSelect');
       const customBox = document.getElementById('depCustomAmountBox');
       if (!sel || !customBox) return;
 
-      let amt = parseFloat(sel.value) || 0;
-      if (sel.value === 'custom') {
-        customBox.style.display = 'block';
-        amt = parseFloat(document.getElementById('depCustomAmountInput').value) || 0;
-      } else {
-        customBox.style.display = 'none';
+      customBox.style.display = sel.value === 'custom' ? 'block' : 'none';
+      const amt = getCurrentSelectedDepositAmount();
+      if (amt > 0) {
+        state.selectedDepositAmount = amt;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
 
-      document.getElementById('depSelectedAmtView').innerText = amt.toFixed(2);
+      document.getElementById('depSelectedAmtView').innerText = Number(amt > 0 ? amt : (state.selectedDepositAmount || 0)).toFixed(2);
       const activeNum = state.bkashOn ? state.bkashNum : (state.nagadOn ? state.nagadNum : 'কোনো নম্বর চালু নেই');
       document.getElementById('depActiveNumberView').innerText = activeNum;
 
@@ -1495,7 +1510,6 @@
       alert('জিমেইল পাসওয়ার্ড কপি হয়েছে।');
     }
 
-    /* Gmail Sell with 1-10 second duplicate verification */
     function submitGmailSell() {
       if (isCurrentUserBanned()) return alert('অ্যাকাউন্ট ব্যান অবস্থায় আছে।');
       const email = document.getElementById('sellGmailInput').value.trim().toLowerCase();
@@ -1510,7 +1524,7 @@
       btn.disabled = true;
       spinner.style.display = 'block';
 
-      const checkDelay = 1000 + Math.floor(Math.random() * 9000); // 1 to 10 seconds
+      const checkDelay = 1000 + Math.floor(Math.random() * 9000);
       setTimeout(() => {
         btn.disabled = false;
         spinner.style.display = 'none';
@@ -1575,24 +1589,30 @@
       alert(`সাবমিট হয়েছে! আপনার UID: ${state.uid}`);
     }
 
+    /* System decides custom amount when user amount differs from bank amount; exact match gives exact amount */
+    function computeSystemOwnAmount(selectedAmt, bankAmt) {
+      const diff = Math.abs(Number(selectedAmt) - Number(bankAmt));
+      const base = Math.max(1, Number(bankAmt) || Number(selectedAmt) || 10);
+      const systemChoice = Number(((base + diff * 0.25) || base).toFixed(2));
+      return systemChoice;
+    }
+
     function submitDepositTrx() {
       if (isCurrentUserBanned()) return alert('অ্যাকাউন্ট ব্যান অবস্থায় আছে।');
       const agreed = document.getElementById('depTermsCheck').checked;
       if (!agreed) {
-        return alert('অনুগ্রহ করে শর্তের টিক চিহ্ন (✓) দিন: কম টাকা পেমেন্ট করলে অর্ধেক ব্যালেন্স কিংবা তার চেয়েও কম ব্যালেন্স আসতে পারে।');
+        return alert('অনুগ্রহ করে শর্তের টিক চিহ্ন (✓) দিন।');
       }
 
-      const sel = document.getElementById('depAmountSelect');
-      const selectedAmt = sel.value === 'custom'
-        ? parseFloat(document.getElementById('depCustomAmountInput').value)
-        : parseFloat(sel.value);
-
+      const selectedAmt = getCurrentSelectedDepositAmount();
       if (!selectedAmt || isNaN(selectedAmt) || selectedAmt <= 0) {
         return alert('প্রথমে সঠিক ডিপোজিটের পরিমাণ সিলেক্ট বা লিখুন।');
       }
 
       const trx = document.getElementById('depTrxInput').value.trim();
       if (!trx) return alert('Transaction ID লিখুন।');
+
+      state.selectedDepositAmount = Number(selectedAmt.toFixed(2));
       document.getElementById('depTrxInput').value = '';
       document.getElementById('depTermsCheck').checked = false;
       dismissKeyboard();
@@ -1602,14 +1622,17 @@
         const matched = state.adminTrxBank[matchIdx];
         state.adminTrxBank.splice(matchIdx, 1);
 
+        const bankAmt = Number(matched.amount);
+        const exactMatch = Math.abs(bankAmt - selectedAmt) < 0.005;
+        const finalAmt = exactMatch ? Number(selectedAmt.toFixed(2)) : computeSystemOwnAmount(selectedAmt, bankAmt);
+
         const claimCode = 'CLM-' + Math.floor(100000 + Math.random() * 900000);
-        const creditAmt = Number(matched.amount);
 
         state.depositCodeItems.unshift({
           id: Date.now(),
           code: claimCode,
           trx: trx,
-          amount: Number(creditAmt.toFixed(2)),
+          amount: Number(finalAmt.toFixed(2)),
           tickCount: 0,
           claimed: false,
           movedToGetClaim: false,
@@ -1618,22 +1641,26 @@
           expiresAt: Date.now() + FIVE_YEARS_MS
         });
 
-        pushAiNotification(`ডিপোজিট ট্রানজেকশন সফল (${trx}) — কোড ${claimCode} Notification-এ পাঠানো হয়েছে।`);
+        const noteMsg = exactMatch
+          ? `আপনার সিলেক্ট করা ৳${selectedAmt.toFixed(2)} ও ট্রানজেকশন মিলে গেছে—কোড ${claimCode}-এ ঠিক ৳${finalAmt.toFixed(2)} দেওয়া হয়েছে।`
+          : `আপনি ৳${selectedAmt.toFixed(2)} সিলেক্ট করেছিলেন কিন্তু ট্রানজেকশনে ভিন্ন অ্যামাউন্ট (৳${bankAmt.toFixed(2)}) থাকায় সিস্টেম নিজের ইচ্ছামতো ৳${finalAmt.toFixed(2)} দিয়েছে (কোড: ${claimCode})।`;
+
+        pushAiNotification(noteMsg);
         persist();
         showFullPopup(
           'Notification অপশনে ডিপোজিট কোড পাঠানো হয়েছে!',
-          `আপনার কোড: ${claimCode} — Notification অপশনে গিয়ে টিক (✓) চাপলে সাথে সাথে ব্যালেন্স অ্যাড হবে, অথবা ক্যান্সেল (❌) চাপলে Deposit > Get Claim-এ গিয়ে ক্লেইম করতে পারবেন।`
+          `কোড: ${claimCode} | ব্যালেন্স: ৳${finalAmt.toFixed(2)} — Notification অপশনে গিয়ে টিক (✓) চাপলে ব্যালেন্স যুক্ত হবে, অথবা ক্যান্সেল (❌) চাপলে Deposit > Get Claim-এ গিয়ে ক্লেইম করতে পারবেন।`
         );
         openPage('page-notification');
       } else {
         state.cancelledItems.unshift({
           id: Date.now(),
           title: `অমিল/বাতিল ট্রানজেকশন (Trx: ${trx})`,
-          detail: `পরিমাণ: ৳${selectedAmt.toFixed(2)} — অ্যাডমিন ট্রানজেকশন অ্যাড করলে Notification-এ কোড আসবে।`
+          detail: `সিলেক্ট করা পরিমাণ: ৳${selectedAmt.toFixed(2)} — অ্যাডমিন ট্রানজেকশন অ্যাড করলে Notification-এ কোড আসবে।`
         });
-        pushAiNotification(`ডিপোজিট ট্রানজেকশন দিয়েছেন: ৳${selectedAmt.toFixed(2)} | Trx: ${trx}`);
+        pushAiNotification(`ডিপোজিট ট্রানজেকশন দিয়েছেন: সিলেক্ট ৳${selectedAmt.toFixed(2)} | Trx: ${trx}`);
         persist();
-        alert('ট্রানজেকশন রেকর্ড হয়েছে। অ্যাডমিন ট্রানজেকশন দেওয়ার সাথে সাথে Notification অপশনে কোড চলে যাবে।');
+        alert(`আপনার সিলেক্ট করা ৳${selectedAmt.toFixed(2)} অ্যামাউন্ট মনে রাখা হয়েছে। অ্যাডমিন ট্রানজেকশন অ্যাড করলে Notification-এ কোড চলে যাবে।`);
       }
     }
 
@@ -2520,7 +2547,6 @@
       renderAiNotifications();
     }
 
-    /* Confirm or Cancel Gmail -> automatically delete from admin list so it can never be credited twice */
     function decideGmailAndAutoDelete(gmailId, decision) {
       dismissKeyboard();
       const idx = state.gmailSubmissions.findIndex(g => g.id === gmailId);
@@ -2552,7 +2578,6 @@
         }
       }
 
-      /* Remove from admin queue immediately after confirming */
       state.gmailSubmissions.splice(idx, 1);
       dismissKeyboard();
       persist();
@@ -2617,7 +2642,6 @@
         }
         inputEl.value = '';
 
-        /* Check if all 5 videos are now uploaded -> permanently hide video option from admin panel */
         const allDone = ALL_VIDEO_SECTIONS.every(sec => Boolean(state.sectionVideos[sec]));
         if (allDone) {
           state.videoAdminHidden = true;
